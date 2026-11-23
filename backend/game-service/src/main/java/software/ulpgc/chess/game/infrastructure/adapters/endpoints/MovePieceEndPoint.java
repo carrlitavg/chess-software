@@ -21,9 +21,8 @@ public class MovePieceEndPoint implements Handler {
 
     @Override
     public void handle(Context context) {
-        String id = context.pathParam("id");
         try {
-            context.result(gson.toJson(useCase.execute(id, moveOf(context))));
+            context.result(gson.toJson(useCase.execute(idOf(context), moveOf(context))));
         } catch (GameNotFoundException e) {
             context.status(404);
             context.result(e.getMessage());
@@ -31,6 +30,10 @@ public class MovePieceEndPoint implements Handler {
             context.status(400);
             context.result(e.getMessage());
         }
+    }
+
+    private String idOf(Context context) {
+        return context.pathParam("id");
     }
 
     private Move moveOf(Context context) {

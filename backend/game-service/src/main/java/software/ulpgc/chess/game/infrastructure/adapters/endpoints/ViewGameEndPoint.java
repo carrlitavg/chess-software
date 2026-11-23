@@ -16,12 +16,15 @@ public class ViewGameEndPoint implements Handler {
 
     @Override
     public void handle(Context context) {
-        String id = context.pathParam("id");
         try {
-            context.result(gson.toJson(useCase.execute(id)));
+            context.result(gson.toJson(useCase.execute(idOf(context))));
         } catch (GameNotFoundException e) {
             context.status(404);
             context.result(e.getMessage());
         }
+    }
+
+    private String idOf(Context context) {
+        return context.pathParam("id");
     }
 }
