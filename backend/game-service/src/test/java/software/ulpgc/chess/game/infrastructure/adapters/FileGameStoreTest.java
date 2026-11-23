@@ -2,6 +2,7 @@ package software.ulpgc.chess.game.infrastructure.adapters;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import software.ulpgc.chess.game.architecture.domain.GameNotFoundException;
 import software.ulpgc.chess.game.architecture.model.Game;
 import software.ulpgc.chess.game.architecture.model.Move;
 
@@ -31,5 +32,11 @@ public class FileGameStoreTest {
         Game game = Game.empty().add(new Move(at("e2"), at("e4")));
         store.save("game1", game);
         assertEquals(game, store.load("game1"));
+    }
+
+    @Test
+    void loading_a_game_that_does_not_exist_should_fail() {
+        FileGameStore store = new FileGameStore(folder);
+        assertThrows(GameNotFoundException.class, () -> store.load("missing"));
     }
 }

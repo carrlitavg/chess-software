@@ -1,6 +1,7 @@
 package software.ulpgc.chess.game.infrastructure.adapters;
 
 import com.google.gson.Gson;
+import software.ulpgc.chess.game.architecture.domain.GameNotFoundException;
 import software.ulpgc.chess.game.architecture.model.Game;
 import software.ulpgc.chess.game.architecture.ports.GameStore;
 
@@ -29,8 +30,15 @@ public class FileGameStore implements GameStore {
 
     @Override
     public Game load(String id) {
+        if (!Files.exists(fileOf(id))) {
+            throw new GameNotFoundException("Game not found: " + id);
+        }
+        return read(fileOf(id));
+    }
+
+    private Game read(Path file) {
         try {
-            return gson.fromJson(Files.readString(fileOf(id)), Game.class);
+            return gson.fromJson(Files.readString(file), Game.class);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
