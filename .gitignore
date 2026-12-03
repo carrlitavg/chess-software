@@ -12,6 +12,7 @@ bin/
 .zip
 .exe
 games/
+players/
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
