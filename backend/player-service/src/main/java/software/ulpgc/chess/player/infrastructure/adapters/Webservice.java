@@ -1,0 +1,28 @@
+package software.ulpgc.chess.player.infrastructure.adapters;
+
+import io.javalin.Javalin;
+import io.javalin.config.JavalinConfig;
+import io.javalin.http.Handler;
+
+public class Webservice {
+    private final String host;
+    private final int port;
+    private final Handler createPlayer;
+    private final Handler viewPlayer;
+
+    public Webservice(String host, int port, Handler createPlayer, Handler viewPlayer) {
+        this.host = host;
+        this.port = port;
+        this.createPlayer = createPlayer;
+        this.viewPlayer = viewPlayer;
+    }
+
+    public void start() {
+        Javalin.create(this::init).start(host, port);
+    }
+
+    private void init(JavalinConfig config) {
+        config.routes.post("/players", createPlayer);
+        config.routes.get("/players/{id}", viewPlayer);
+    }
+}
