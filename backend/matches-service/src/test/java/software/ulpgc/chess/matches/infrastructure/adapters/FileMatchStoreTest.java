@@ -7,6 +7,7 @@ import software.ulpgc.chess.matches.architecture.domain.MatchNotFoundException;
 import software.ulpgc.chess.matches.architecture.model.Match;
 
 import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -44,5 +45,24 @@ public class FileMatchStoreTest {
     void loading_a_match_that_does_not_exist_should_fail() {
         FileMatchStore store = new FileMatchStore(folder);
         assertThrows(MatchNotFoundException.class, () -> store.load("missing"));
+    }
+
+    @Test
+    void load_all_should_return_every_saved_match() {
+        FileMatchStore store = new FileMatchStore(folder);
+        Match first = Match.open("match1", "white", ClockMode.Blitz);
+        Match second = Match.open("match2", "other", ClockMode.Rapid);
+        store.save(first);
+        store.save(second);
+        List<Match> matches = store.loadAll();
+        assertEquals(2, matches.size());
+        assertTrue(matches.contains(first));
+        assertTrue(matches.contains(second));
+    }
+
+    @Test
+    void load_all_without_folder_should_return_an_empty_list() {
+        FileMatchStore store = new FileMatchStore(folder.resolve("missing"));
+        assertTrue(store.loadAll().isEmpty());
     }
 }
