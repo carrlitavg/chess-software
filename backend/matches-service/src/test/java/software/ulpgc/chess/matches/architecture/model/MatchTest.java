@@ -13,7 +13,7 @@ class MatchTest {
         assertNull(match.blackId());
         assertNull(match.gameId());
         assertEquals("white", match.whiteId());
-        assertEquals(ClockMode.Blitz, match.mode());
+        assertEquals(ClockMode.Blitz, match.clockMode());
     }
 
     @Test
