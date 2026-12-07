@@ -25,4 +25,33 @@ class MatchTest {
         assertEquals("white", match.whiteId());
         assertEquals("m1", match.id());
     }
+
+    @Test
+    void new_match_is_not_finished() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1");
+        assertFalse(match.isFinished());
+        assertNull(match.winnerId());
+    }
+
+    @Test
+    void when_white_leaves_black_wins() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1").leave("white");
+        assertTrue(match.isFinished());
+        assertEquals("black", match.winnerId());
+    }
+
+    @Test
+    void when_black_leaves_white_wins() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1").leave("black");
+        assertTrue(match.isFinished());
+        assertEquals("white", match.winnerId());
+    }
+
+    @Test
+    void has_player_is_true_only_for_white_and_black() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1");
+        assertTrue(match.hasPlayer("white"));
+        assertTrue(match.hasPlayer("black"));
+        assertFalse(match.hasPlayer("other"));
+    }
 }
