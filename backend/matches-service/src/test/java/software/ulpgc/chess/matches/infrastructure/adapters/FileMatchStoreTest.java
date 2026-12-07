@@ -65,4 +65,12 @@ public class FileMatchStoreTest {
         FileMatchStore store = new FileMatchStore(folder.resolve("missing"));
         assertTrue(store.loadAll().isEmpty());
     }
+
+    @Test
+    void a_deleted_match_cannot_be_loaded() {
+        FileMatchStore store = new FileMatchStore(folder);
+        store.save(Match.open("match1", "white", ClockMode.Blitz));
+        store.delete("match1");
+        assertThrows(MatchNotFoundException.class, () -> store.load("match1"));
+    }
 }

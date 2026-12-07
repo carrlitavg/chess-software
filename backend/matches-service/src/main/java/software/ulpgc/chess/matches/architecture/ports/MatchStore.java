@@ -8,4 +8,5 @@ public interface MatchStore {
     void save(Match match);
     Match load(String id);
     List<Match> loadAll();
+    void delete(String id);
 }
