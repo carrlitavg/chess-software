@@ -1,6 +1,6 @@
 package software.ulpgc.chess.matches.infrastructure.adapters;
 
-import software.ulpgc.chess.matches.architecture.ports.GameCreator;
+import software.ulpgc.chess.matches.architecture.ports.GameClient;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -9,11 +9,11 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
-public class HttpGameCreator implements GameCreator {
+public class HttpGameClient implements GameClient {
     private final String address;
     private final HttpClient client = HttpClient.newHttpClient();
 
-    public HttpGameCreator(String address) {
+    public HttpGameClient(String address) {
         this.address = address;
     }
 

@@ -20,7 +20,7 @@ public class JoinMatchUseCaseTest {
     void joining_should_save_the_black_player_and_the_new_game() {
         FileMatchStore store = new FileMatchStore(folder);
         String matchId = new OpenMatchUseCase(store).execute("white", ClockMode.Blitz);
-        String gameId = new JoinMatchUseCase(store, new FakeGameCreator()).execute(matchId, "black");
+        String gameId = new JoinMatchUseCase(store, new FakeGameClient()).execute(matchId, "black");
         Match match = store.load(matchId);
         assertEquals("game1", gameId);
         assertEquals("black", match.blackId());
@@ -32,14 +32,14 @@ public class JoinMatchUseCaseTest {
     void joining_a_full_match_should_fail() {
         FileMatchStore store = new FileMatchStore(folder);
         String matchId = new OpenMatchUseCase(store).execute("white", ClockMode.Blitz);
-        JoinMatchUseCase useCase = new JoinMatchUseCase(store, new FakeGameCreator());
+        JoinMatchUseCase useCase = new JoinMatchUseCase(store, new FakeGameClient());
         useCase.execute(matchId, "black");
         assertThrows(MatchFullException.class, () -> useCase.execute(matchId, "other"));
     }
 
     @Test
     void joining_a_match_that_does_not_exist_should_fail() {
-        JoinMatchUseCase useCase = new JoinMatchUseCase(new FileMatchStore(folder), new FakeGameCreator());
+        JoinMatchUseCase useCase = new JoinMatchUseCase(new FileMatchStore(folder), new FakeGameClient());
         assertThrows(MatchNotFoundException.class, () -> useCase.execute("missing", "black"));
     }
 }
