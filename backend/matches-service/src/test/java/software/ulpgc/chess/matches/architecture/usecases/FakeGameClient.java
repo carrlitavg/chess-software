@@ -7,4 +7,8 @@ public class FakeGameClient implements GameClient {
     public String create() {
         return "game1";
     }
+
+    @Override
+    public void move(String gameId, String from, String to) {
+    }
 }

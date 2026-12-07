@@ -1,5 +1,6 @@
 package software.ulpgc.chess.matches.infrastructure.adapters;
 
+import software.ulpgc.chess.matches.architecture.domain.InvalidMoveException;
 import software.ulpgc.chess.matches.architecture.ports.GameClient;
 
 import java.io.IOException;
@@ -19,8 +20,19 @@ public class HttpGameClient implements GameClient {
 
     @Override
     public String create() {
+        return send(createRequest()).body();
+    }
+
+    @Override
+    public void move(String gameId, String from, String to) {
+        if (send(moveRequest(gameId, from, to)).statusCode() == 400) {
+            throw new InvalidMoveException("Invalid move: " + from + " " + to);
+        }
+    }
+
+    private HttpResponse<String> send(HttpRequest request) {
         try {
-            return client.send(request(), HttpResponse.BodyHandlers.ofString()).body();
+            return client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         } catch (InterruptedException e) {
@@ -28,8 +40,14 @@ public class HttpGameClient implements GameClient {
         }
     }
 
-    private HttpRequest request() {
+    private HttpRequest createRequest() {
         return HttpRequest.newBuilder(URI.create(address + "/games"))
+                .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+    }
+
+    private HttpRequest moveRequest(String gameId, String from, String to) {
+        return HttpRequest.newBuilder(URI.create(address + "/games/" + gameId + "/moves?from=" + from + "&to=" + to))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
     }
