@@ -7,8 +7,8 @@ import software.ulpgc.chess.clock.architecture.ports.TimeReader;
 import java.time.Duration;
 import java.time.Instant;
 
-import static software.ulpgc.chess.game.architecture.model.Color.Black;
-import static software.ulpgc.chess.game.architecture.model.Color.White;
+import static software.ulpgc.chess.clock.architecture.model.ClockSide.Black;
+import static software.ulpgc.chess.clock.architecture.model.ClockSide.White;
 
 public class ClockOperator {
     private final ClockMode mode;

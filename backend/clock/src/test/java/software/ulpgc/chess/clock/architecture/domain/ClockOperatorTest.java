@@ -7,8 +7,8 @@ import static java.time.Duration.ofMinutes;
 import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.*;
 import static software.ulpgc.chess.clock.architecture.model.ClockMode.*;
-import static software.ulpgc.chess.game.architecture.model.Color.Black;
-import static software.ulpgc.chess.game.architecture.model.Color.White;
+import static software.ulpgc.chess.clock.architecture.model.ClockSide.Black;
+import static software.ulpgc.chess.clock.architecture.model.ClockSide.White;
 
 class ClockOperatorTest {
     private final FakeTimeReader timeReader = new FakeTimeReader();
