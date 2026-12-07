@@ -54,4 +54,24 @@ class MatchTest {
         assertTrue(match.hasPlayer("black"));
         assertFalse(match.hasPlayer("other"));
     }
+
+    @Test
+    void joined_match_starts_with_white_turn() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1");
+        assertTrue(match.isTurnOf("white"));
+        assertFalse(match.isTurnOf("black"));
+    }
+
+    @Test
+    void next_turn_passes_to_the_opponent() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1").nextTurn();
+        assertTrue(match.isTurnOf("black"));
+        assertFalse(match.isTurnOf("white"));
+    }
+
+    @Test
+    void next_turn_twice_returns_to_white() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1").nextTurn().nextTurn();
+        assertTrue(match.isTurnOf("white"));
+    }
 }
