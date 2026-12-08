@@ -19,4 +19,12 @@ public class UserTest {
         assertEquals(new User("1", "carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "p1"),
                 new User("1", "carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "p1"));
     }
+
+    @Test
+    void user_should_have_its_username_ignoring_case() {
+        User user = new User("1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "p1");
+        assertTrue(user.hasUsername("carlita"));
+        assertTrue(user.hasUsername("CARLITA"));
+        assertFalse(user.hasUsername("carla"));
+    }
 }
