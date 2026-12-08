@@ -17,7 +17,7 @@ public class FileUserStoreTest {
     @Test
     void should_load_the_same_user_it_saved() {
         FileUserStore store = new FileUserStore(folder);
-        User user = userWithNickname("carlita");
+        User user = userWithUsername("carlita");
         store.save(user);
         assertEquals(user, store.load("user1"));
     }
@@ -25,8 +25,8 @@ public class FileUserStoreTest {
     @Test
     void saving_again_should_replace_the_old_user() {
         FileUserStore store = new FileUserStore(folder);
-        store.save(userWithNickname("carlita"));
-        User user = userWithNickname("carla");
+        store.save(userWithUsername("carlita"));
+        User user = userWithUsername("carla");
         store.save(user);
         assertEquals(user, store.load("user1"));
     }
@@ -40,12 +40,12 @@ public class FileUserStoreTest {
     @Test
     void a_deleted_user_should_not_be_found() {
         FileUserStore store = new FileUserStore(folder);
-        store.save(userWithNickname("carlita"));
+        store.save(userWithUsername("carlita"));
         store.delete("user1");
         assertThrows(UserNotFoundException.class, () -> store.load("user1"));
     }
 
-    private User userWithNickname(String nickname) {
-        return new User("user1", nickname, "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "player1");
+    private User userWithUsername(String username) {
+        return new User("user1", username, "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "player1");
     }
 }

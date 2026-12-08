@@ -8,7 +8,7 @@ public class UserTest {
     @Test
     void user_should_keep_its_data() {
         User user = new User("1", "carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "p1");
-        assertEquals("carlita", user.nickname());
+        assertEquals("carlita", user.username());
         assertEquals(Gender.FEMALE, user.gender());
         assertEquals(20, user.age());
         assertEquals("p1", user.playerId());
