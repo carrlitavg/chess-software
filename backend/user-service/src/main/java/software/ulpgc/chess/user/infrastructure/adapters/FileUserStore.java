@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Stream;
 
 public class FileUserStore implements UserStore {
     private final Path folder;
@@ -37,9 +39,25 @@ public class FileUserStore implements UserStore {
     }
 
     @Override
+    public List<User> loadAll() {
+        if (!Files.exists(folder)) {
+            return List.of();
+        }
+        return files().stream().map(this::read).toList();
+    }
+
+    @Override
     public void delete(String id) {
         try {
             Files.deleteIfExists(fileOf(id));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private List<Path> files() {
+        try (Stream<Path> files = Files.list(folder)) {
+            return files.toList();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

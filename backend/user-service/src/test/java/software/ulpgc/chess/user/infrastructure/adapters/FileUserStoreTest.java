@@ -7,6 +7,7 @@ import software.ulpgc.chess.user.architecture.model.Gender;
 import software.ulpgc.chess.user.architecture.model.User;
 
 import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,6 +44,20 @@ public class FileUserStoreTest {
         store.save(userWithUsername("carlita"));
         store.delete("user1");
         assertThrows(UserNotFoundException.class, () -> store.load("user1"));
+    }
+
+    @Test
+    void load_all_should_return_every_saved_user() {
+        FileUserStore store = new FileUserStore(folder);
+        User user = userWithUsername("carlita");
+        store.save(user);
+        assertEquals(List.of(user), store.loadAll());
+    }
+
+    @Test
+    void load_all_without_users_should_be_empty() {
+        FileUserStore store = new FileUserStore(folder.resolve("empty"));
+        assertEquals(List.of(), store.loadAll());
     }
 
     private User userWithUsername(String username) {
