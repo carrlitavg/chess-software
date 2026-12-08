@@ -27,4 +27,11 @@ public class UserTest {
         assertTrue(user.hasUsername("CARLITA"));
         assertFalse(user.hasUsername("carla"));
     }
+
+    @Test
+    void user_should_have_its_password_respecting_case() {
+        User user = new User("1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "Secret1", "p1");
+        assertTrue(user.hasPassword("Secret1"));
+        assertFalse(user.hasPassword("secret1"));
+    }
 }
