@@ -34,4 +34,13 @@ public class UserTest {
         assertTrue(user.hasPassword("Secret1"));
         assertFalse(user.hasPassword("secret1"));
     }
+
+    @Test
+    void with_password_should_return_a_copy_with_the_new_password() {
+        User user = new User("1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "old", "p1");
+        User changed = user.withPassword("new");
+        assertTrue(changed.hasPassword("new"));
+        assertEquals("Carlita", changed.username());
+        assertEquals("p1", changed.playerId());
+    }
 }
