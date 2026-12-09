@@ -1,0 +1,31 @@
+package software.ulpgc.chess.user.infrastructure.adapters;
+
+import io.javalin.Javalin;
+import io.javalin.config.JavalinConfig;
+import io.javalin.http.Handler;
+
+public class Webservice {
+    private final String host;
+    private final int port;
+    private final Handler registerUser;
+    private final Handler viewUser;
+    private final Handler unregisterUser;
+
+    public Webservice(String host, int port, Handler registerUser, Handler viewUser, Handler unregisterUser) {
+        this.host = host;
+        this.port = port;
+        this.registerUser = registerUser;
+        this.viewUser = viewUser;
+        this.unregisterUser = unregisterUser;
+    }
+
+    public void start() {
+        Javalin.create(this::init).start(host, port);
+    }
+
+    private void init(JavalinConfig config) {
+        config.routes.post("/users", registerUser);
+        config.routes.get("/users/{id}", viewUser);
+        config.routes.delete("/users/{id}", unregisterUser);
+    }
+}
