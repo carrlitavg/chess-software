@@ -12,4 +12,8 @@ public record User(String id, String username, String name, Gender gender, int a
     public User withPassword(String password) {
         return new User(id, username, name, gender, age, photo, password, playerId);
     }
+
+    public User withProfile(String name, Gender gender, int age, String photo) {
+        return new User(id, username, name, gender, age, photo, password, playerId);
+    }
 }

@@ -43,4 +43,11 @@ public class UserTest {
         assertEquals("Carlita", changed.username());
         assertEquals("p1", changed.playerId());
     }
+
+    @Test
+    void with_profile_should_change_only_the_profile_data() {
+        User user = new User("1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "p1");
+        User changed = user.withProfile("Carla V", Gender.OTHER, 21, "https://new.png");
+        assertEquals(new User("1", "Carlita", "Carla V", Gender.OTHER, 21, "https://new.png", "1234", "p1"), changed);
+    }
 }
