@@ -1,0 +1,33 @@
+package software.ulpgc.chess.user;
+
+import software.ulpgc.chess.user.architecture.ports.PlayerClient;
+import software.ulpgc.chess.user.architecture.ports.UserStore;
+import software.ulpgc.chess.user.architecture.usecases.RegisterUserUseCase;
+import software.ulpgc.chess.user.architecture.usecases.UnregisterUserUseCase;
+import software.ulpgc.chess.user.architecture.usecases.ViewUserUseCase;
+import software.ulpgc.chess.user.infrastructure.adapters.FileUserStore;
+import software.ulpgc.chess.user.infrastructure.adapters.HttpPlayerClient;
+import software.ulpgc.chess.user.infrastructure.adapters.Webservice;
+import software.ulpgc.chess.user.infrastructure.adapters.endpoints.RegisterUserEndPoint;
+import software.ulpgc.chess.user.infrastructure.adapters.endpoints.UnregisterUserEndPoint;
+import software.ulpgc.chess.user.infrastructure.adapters.endpoints.ViewUserEndPoint;
+
+import java.nio.file.Path;
+
+public class Main {
+    static void main(String[] args) {
+        new Webservice(args[0], Integer.parseInt(args[1]),
+                new RegisterUserEndPoint(new RegisterUserUseCase(store(), playerClient(args[2]))),
+                new ViewUserEndPoint(new ViewUserUseCase(store())),
+                new UnregisterUserEndPoint(new UnregisterUserUseCase(store()))
+        ).start();
+    }
+
+    private static UserStore store() {
+        return new FileUserStore(Path.of("users"));
+    }
+
+    private static PlayerClient playerClient(String address) {
+        return new HttpPlayerClient(address);
+    }
+}
