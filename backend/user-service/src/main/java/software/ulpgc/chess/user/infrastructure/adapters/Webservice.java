@@ -10,13 +10,17 @@ public class Webservice {
     private final Handler registerUser;
     private final Handler viewUser;
     private final Handler unregisterUser;
+    private final Handler changePassword;
+    private final Handler updateProfile;
 
-    public Webservice(String host, int port, Handler registerUser, Handler viewUser, Handler unregisterUser) {
+    public Webservice(String host, int port, Handler registerUser, Handler viewUser, Handler unregisterUser, Handler changePassword, Handler updateProfile) {
         this.host = host;
         this.port = port;
         this.registerUser = registerUser;
         this.viewUser = viewUser;
         this.unregisterUser = unregisterUser;
+        this.changePassword = changePassword;
+        this.updateProfile = updateProfile;
     }
 
     public void start() {
@@ -27,5 +31,7 @@ public class Webservice {
         config.routes.post("/users", registerUser);
         config.routes.get("/users/{id}", viewUser);
         config.routes.delete("/users/{id}", unregisterUser);
+        config.routes.put("/users/{id}/password", changePassword);
+        config.routes.put("/users/{id}", updateProfile);
     }
 }
