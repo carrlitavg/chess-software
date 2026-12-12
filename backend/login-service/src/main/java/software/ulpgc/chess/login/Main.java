@@ -1,0 +1,33 @@
+package software.ulpgc.chess.login;
+
+import software.ulpgc.chess.login.architecture.ports.CredentialsStore;
+import software.ulpgc.chess.login.architecture.ports.SessionStore;
+import software.ulpgc.chess.login.architecture.usecases.LoginUseCase;
+import software.ulpgc.chess.login.architecture.usecases.LogoutUseCase;
+import software.ulpgc.chess.login.architecture.usecases.ViewSessionUseCase;
+import software.ulpgc.chess.login.infrastructure.adapters.FileCredentialsStore;
+import software.ulpgc.chess.login.infrastructure.adapters.FileSessionStore;
+import software.ulpgc.chess.login.infrastructure.adapters.Webservice;
+import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LoginEndPoint;
+import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LogoutEndPoint;
+import software.ulpgc.chess.login.infrastructure.adapters.endpoints.ViewSessionEndPoint;
+
+import java.nio.file.Path;
+
+public class Main {
+    static void main(String[] args) {
+        new Webservice(args[0], Integer.parseInt(args[1]),
+                new LoginEndPoint(new LoginUseCase(credentialsStore(), sessionStore())),
+                new LogoutEndPoint(new LogoutUseCase(sessionStore())),
+                new ViewSessionEndPoint(new ViewSessionUseCase(sessionStore()))
+        ).start();
+    }
+
+    private static CredentialsStore credentialsStore() {
+        return new FileCredentialsStore(Path.of("users"));
+    }
+
+    private static SessionStore sessionStore() {
+        return new FileSessionStore(Path.of("sessions"));
+    }
+}
