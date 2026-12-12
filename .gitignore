@@ -15,6 +15,7 @@ games/
 players/
 matches/
 users/
+sessions/
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
