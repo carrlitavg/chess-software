@@ -60,4 +60,20 @@ public class PawnRuleTest {
     void should_not_apply_to_other_pieces() {
         assertTrue(rule.check(Position.initial(), new Move(at("b1"), at("c3"))));
     }
+
+    @Test
+    void pawn_should_capture_en_passant_just_after_the_two_squares_move() {
+        Position position = Position.initial()
+                .next(new Move(at("e2"), at("e4"))).next(new Move(at("a7"), at("a6")))
+                .next(new Move(at("e4"), at("e5"))).next(new Move(at("d7"), at("d5")));
+        assertTrue(rule.check(position, new Move(at("e5"), at("d6"))));
+    }
+
+    @Test
+    void pawn_should_not_capture_en_passant_later() {
+        Position position = Position.initial()
+                .next(new Move(at("e2"), at("e4"))).next(new Move(at("d7"), at("d5")))
+                .next(new Move(at("e4"), at("e5"))).next(new Move(at("a7"), at("a6")));
+        assertFalse(rule.check(position, new Move(at("e5"), at("d6"))));
+    }
 }

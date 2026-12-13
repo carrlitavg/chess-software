@@ -9,7 +9,7 @@ public class PawnRule implements Rule {
     public boolean check(Position position, Move move) {
         Piece piece = position.board().pieceAt(move.from());
         if (piece != null && piece.isPawn()) {
-            return isAdvance(position.board(), move, piece.color()) || isCapture(position.board(), move, piece.color());
+            return isAdvance(position.board(), move, piece.color()) || isCapture(position, move, piece.color());
         } else {
             return true;
         }
@@ -27,8 +27,12 @@ public class PawnRule implements Rule {
         return steps(move, color) == 1 || (steps(move, color) == 2 && isAtStart(move.from(), color));
     }
 
-    private boolean isCapture(Board board, Move move, Color color) {
-        return move.fileDistance() == 1 && steps(move, color) == 1 && board.pieceAt(move.to()) != null;
+    private boolean isCapture(Position position, Move move, Color color) {
+        return move.fileDistance() == 1 && steps(move, color) == 1 && hasTarget(position, move.to());
+    }
+
+    private boolean hasTarget(Position position, Square square) {
+        return position.board().pieceAt(square) != null || square.equals(position.enPassant());
     }
 
     private int steps(Move move, Color color) {
