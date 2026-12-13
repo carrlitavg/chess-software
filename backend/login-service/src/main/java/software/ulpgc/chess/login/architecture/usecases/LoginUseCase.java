@@ -18,7 +18,7 @@ public class LoginUseCase {
     }
 
     public String execute(String username, String password) {
-        Session session = new Session(UUID.randomUUID().toString(), userIdOf(username, password));
+        Session session = new Session(UUID.randomUUID().toString(), userIdOf(username, password), System.currentTimeMillis());
         sessionStore.save(session);
         return session.id();
     }
