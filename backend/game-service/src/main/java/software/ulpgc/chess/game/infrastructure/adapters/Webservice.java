@@ -8,13 +8,17 @@ public class Webservice {
     private final String host;
     private final int port;
     private final Handler createGame;
+    private final Handler viewGameV1;
+    private final Handler movePieceV1;
     private final Handler viewGame;
     private final Handler movePiece;
 
-    public Webservice(String host, int port, Handler createGame, Handler viewGame, Handler movePiece) {
+    public Webservice(String host, int port, Handler createGame, Handler viewGameV1, Handler movePieceV1, Handler viewGame, Handler movePiece) {
         this.host = host;
         this.port = port;
         this.createGame = createGame;
+        this.viewGameV1 = viewGameV1;
+        this.movePieceV1 = movePieceV1;
         this.viewGame = viewGame;
         this.movePiece = movePiece;
     }
@@ -24,8 +28,11 @@ public class Webservice {
     }
 
     private void init(JavalinConfig config) {
-        config.routes.post("/games", createGame);
-        config.routes.get("/games/{id}", viewGame);
-        config.routes.post("/games/{id}/moves", movePiece);
+        config.routes.post("/v1/games", createGame);
+        config.routes.get("/v1/games/{id}", viewGameV1);
+        config.routes.post("/v1/games/{id}/moves", movePieceV1);
+        config.routes.post("/v2/games", createGame);
+        config.routes.get("/v2/games/{id}", viewGame);
+        config.routes.post("/v2/games/{id}/moves", movePiece);
     }
 }
