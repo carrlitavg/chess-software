@@ -1,12 +1,14 @@
 package software.ulpgc.chess.login;
 
 import software.ulpgc.chess.login.architecture.ports.CredentialsStore;
+import software.ulpgc.chess.login.architecture.ports.PasswordHasher;
 import software.ulpgc.chess.login.architecture.ports.SessionStore;
 import software.ulpgc.chess.login.architecture.usecases.LoginUseCase;
 import software.ulpgc.chess.login.architecture.usecases.LogoutUseCase;
 import software.ulpgc.chess.login.architecture.usecases.ViewSessionUseCase;
 import software.ulpgc.chess.login.infrastructure.adapters.FileCredentialsStore;
 import software.ulpgc.chess.login.infrastructure.adapters.FileSessionStore;
+import software.ulpgc.chess.login.infrastructure.adapters.Pbkdf2PasswordHasher;
 import software.ulpgc.chess.login.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LoginEndPoint;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LogoutEndPoint;
@@ -17,7 +19,7 @@ import java.nio.file.Path;
 public class Main {
     static void main(String[] args) {
         new Webservice(args[0], Integer.parseInt(args[1]),
-                new LoginEndPoint(new LoginUseCase(credentialsStore(), sessionStore())),
+                new LoginEndPoint(new LoginUseCase(credentialsStore(), sessionStore(), hasher())),
                 new LogoutEndPoint(new LogoutUseCase(sessionStore())),
                 new ViewSessionEndPoint(new ViewSessionUseCase(sessionStore(), credentialsStore()))
         ).start();
@@ -29,5 +31,9 @@ public class Main {
 
     private static SessionStore sessionStore() {
         return new FileSessionStore(Path.of("sessions"));
+    }
+
+    private static PasswordHasher hasher() {
+        return new Pbkdf2PasswordHasher();
     }
 }
