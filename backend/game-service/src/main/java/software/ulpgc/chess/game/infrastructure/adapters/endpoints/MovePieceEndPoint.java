@@ -6,6 +6,7 @@ import io.javalin.http.Handler;
 import software.ulpgc.chess.game.architecture.domain.GameNotFoundException;
 import software.ulpgc.chess.game.architecture.domain.InvalidMoveException;
 import software.ulpgc.chess.game.architecture.model.Move;
+import software.ulpgc.chess.game.architecture.model.Promotion;
 import software.ulpgc.chess.game.architecture.model.Square;
 import software.ulpgc.chess.game.architecture.usecases.MovePieceUseCase;
 
@@ -26,7 +27,7 @@ public class MovePieceEndPoint implements Handler {
         } catch (GameNotFoundException e) {
             context.status(404);
             context.result(e.getMessage());
-        } catch (InvalidMoveException | Square.ParseException e) {
+        } catch (InvalidMoveException | Square.ParseException | IllegalArgumentException e) {
             context.status(400);
             context.result(e.getMessage());
         }
@@ -37,6 +38,14 @@ public class MovePieceEndPoint implements Handler {
     }
 
     private Move moveOf(Context context) {
-        return new Move(at(context.queryParam("from")), at(context.queryParam("to")));
+        return new Move(at(context.queryParam("from")), at(context.queryParam("to")), promotionOf(context));
+    }
+
+    private Promotion promotionOf(Context context) {
+        if (context.queryParam("promotion") == null) {
+            return Promotion.Queen;
+        } else {
+            return Promotion.valueOf(context.queryParam("promotion"));
+        }
     }
 }
