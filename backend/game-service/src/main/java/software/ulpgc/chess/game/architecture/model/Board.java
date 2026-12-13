@@ -11,6 +11,10 @@ public record Board(Map<Square, Piece> pieces) {
         pieces = Map.copyOf(pieces);
     }
 
+    public static Board empty() {
+        return new Board(Map.of());
+    }
+
     public static Board initial() {
         return new Board(initialMap());
     }

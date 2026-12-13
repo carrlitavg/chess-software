@@ -84,4 +84,11 @@ class BoardTest {
         assertEquals(at("e1"), Board.initial().kingOf(Color.White));
         assertEquals(at("e8"), Board.initial().kingOf(Color.Black));
     }
+
+    @Test
+    void empty_board_should_be_filled_with_a_fluent_chain() {
+        Board board = Board.empty().with(at("e1"), WhiteKing).with(at("e8"), BlackKing);
+        assertEquals(WhiteKing, board.pieceAt(at("e1")));
+        assertEquals(2, board.pieces().size());
+    }
 }

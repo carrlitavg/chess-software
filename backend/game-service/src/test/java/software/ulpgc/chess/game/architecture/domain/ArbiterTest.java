@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.game.architecture.model.*;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -37,7 +36,10 @@ public class ArbiterTest {
 
     @Test
     void king_without_moves_and_not_in_check_should_be_stalemate() {
-        Board board = new Board(Map.of(at("a8"), Piece.BlackKing, at("b6"), Piece.WhiteQueen, at("c1"), Piece.WhiteKing));
+        Board board = Board.empty()
+                .with(at("a8"), Piece.BlackKing)
+                .with(at("b6"), Piece.WhiteQueen)
+                .with(at("c1"), Piece.WhiteKing);
         assertEquals(GameStatus.Stalemate, arbiter.statusOf(new Position(board, Color.Black, Set.of(), null)));
     }
 
