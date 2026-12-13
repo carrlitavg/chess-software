@@ -1,5 +1,7 @@
 package software.ulpgc.chess.matches;
 
+import software.ulpgc.chess.clock.architecture.ports.TimeReader;
+import software.ulpgc.chess.clock.infrastructure.adapters.SystemTimeReader;
 import software.ulpgc.chess.matches.architecture.ports.GameClient;
 import software.ulpgc.chess.matches.architecture.ports.MatchStore;
 import software.ulpgc.chess.matches.architecture.usecases.*;
@@ -16,8 +18,8 @@ public class Main {
                 new OpenMatchEndPoint(new OpenMatchUseCase(store())),
                 new ViewWaitingMatchesEndPoint(new ViewWaitingMatchesUseCase(store())),
                 new ViewMatchEndPoint(new ViewMatchUseCase(store())),
-                new JoinMatchEndPoint(new JoinMatchUseCase(store(), gameClient(args[2]))),
-                new MoveInMatchEndPoint(new MoveInMatchUseCase(store(), gameClient(args[2]))),
+                new JoinMatchEndPoint(new JoinMatchUseCase(store(), gameClient(args[2]), timeReader())),
+                new MoveInMatchEndPoint(new MoveInMatchUseCase(store(), gameClient(args[2]), timeReader())),
                 new LeaveMatchEndPoint(new LeaveMatchUseCase(store())),
                 new CancelMatchEndPoint(new CancelMatchUseCase(store())),
                 new ViewPlayerHistoryEndPoint(new ViewPlayerHistoryUseCase(store()))
@@ -30,5 +32,9 @@ public class Main {
 
     private static GameClient gameClient(String address) {
         return new HttpGameClient(address);
+    }
+
+    private static TimeReader timeReader() {
+        return new SystemTimeReader();
     }
 }
