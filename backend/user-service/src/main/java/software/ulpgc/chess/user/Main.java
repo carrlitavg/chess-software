@@ -1,6 +1,7 @@
 package software.ulpgc.chess.user;
 
 import software.ulpgc.chess.user.architecture.ports.PlayerClient;
+import software.ulpgc.chess.user.architecture.ports.SessionClient;
 import software.ulpgc.chess.user.architecture.ports.UserStore;
 import software.ulpgc.chess.user.architecture.usecases.ChangePasswordUseCase;
 import software.ulpgc.chess.user.architecture.usecases.RegisterUserUseCase;
@@ -9,6 +10,7 @@ import software.ulpgc.chess.user.architecture.usecases.UpdateProfileUseCase;
 import software.ulpgc.chess.user.architecture.usecases.ViewUserUseCase;
 import software.ulpgc.chess.user.infrastructure.adapters.FileUserStore;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpPlayerClient;
+import software.ulpgc.chess.user.infrastructure.adapters.HttpSessionClient;
 import software.ulpgc.chess.user.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.ChangePasswordEndPoint;
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.RegisterUserEndPoint;
@@ -25,7 +27,7 @@ public class Main {
                 new ViewUserEndPoint(new ViewUserUseCase(store())),
                 new UnregisterUserEndPoint(new UnregisterUserUseCase(store())),
                 new ChangePasswordEndPoint(new ChangePasswordUseCase(store())),
-                new UpdateProfileEndPoint(new UpdateProfileUseCase(store()))
+                new UpdateProfileEndPoint(new UpdateProfileUseCase(store(), sessionClient(args[3])))
         ).start();
     }
 
@@ -35,5 +37,9 @@ public class Main {
 
     private static PlayerClient playerClient(String address) {
         return new HttpPlayerClient(address);
+    }
+
+    private static SessionClient sessionClient(String address) {
+        return new HttpSessionClient(address);
     }
 }
