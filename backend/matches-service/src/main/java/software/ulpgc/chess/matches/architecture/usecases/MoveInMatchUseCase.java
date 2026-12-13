@@ -27,8 +27,19 @@ public class MoveInMatchUseCase {
         Match match = store.load(matchId);
         check(match, playerId);
         ClockState clock = press(match);
-        gameClient.move(match.gameId(), from, to);
-        store.save(match.nextTurn(clock));
+        String status = gameClient.move(match.gameId(), from, to);
+        store.save(afterMove(match.nextTurn(clock), playerId, status));
+    }
+
+    private Match afterMove(Match match, String playerId, String status) {
+        if (status.equals("Checkmate")) {
+            return match.finish(playerId);
+        }
+        if (status.equals("Stalemate")) {
+            return match.finish(Match.DRAW);
+        } else {
+            return match;
+        }
     }
 
     private void check(Match match, String playerId) {
