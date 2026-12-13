@@ -19,7 +19,7 @@ public class Main {
         new Webservice(args[0], Integer.parseInt(args[1]),
                 new LoginEndPoint(new LoginUseCase(credentialsStore(), sessionStore())),
                 new LogoutEndPoint(new LogoutUseCase(sessionStore())),
-                new ViewSessionEndPoint(new ViewSessionUseCase(sessionStore()))
+                new ViewSessionEndPoint(new ViewSessionUseCase(sessionStore(), credentialsStore()))
         ).start();
     }
 
