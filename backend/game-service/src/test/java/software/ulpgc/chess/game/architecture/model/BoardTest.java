@@ -50,4 +50,38 @@ class BoardTest {
         assertFalse(Board.initial().isPathClear(at("a1"), at("a8")));
         assertFalse(Board.initial().isPathClear(at("c1"), at("h6")));
     }
+
+    @Test
+    void castling_should_also_move_the_rook() {
+        Board board = Board.initial().without(at("f1")).without(at("g1")).play(new Move(at("e1"), at("g1")));
+        assertEquals(WhiteKing, board.pieceAt(at("g1")));
+        assertEquals(WhiteRook, board.pieceAt(at("f1")));
+        assertNull(board.pieceAt(at("h1")));
+    }
+
+    @Test
+    void long_castling_should_move_the_rook_to_d() {
+        Board board = Board.initial().without(at("b8")).without(at("c8")).without(at("d8")).play(new Move(at("e8"), at("c8")));
+        assertEquals(BlackKing, board.pieceAt(at("c8")));
+        assertEquals(BlackRook, board.pieceAt(at("d8")));
+    }
+
+    @Test
+    void en_passant_should_remove_the_passed_pawn() {
+        Board board = Board.initial().move(at("e2"), at("e5")).move(at("d7"), at("d5")).play(new Move(at("e5"), at("d6")));
+        assertEquals(WhitePawn, board.pieceAt(at("d6")));
+        assertNull(board.pieceAt(at("d5")));
+    }
+
+    @Test
+    void pawn_reaching_the_last_rank_should_be_promoted() {
+        Board board = Board.initial().without(at("a8")).move(at("a2"), at("a7")).play(new Move(at("a7"), at("a8"), Promotion.Knight));
+        assertEquals(WhiteKnight, board.pieceAt(at("a8")));
+    }
+
+    @Test
+    void king_of_each_color_should_be_found() {
+        assertEquals(at("e1"), Board.initial().kingOf(Color.White));
+        assertEquals(at("e8"), Board.initial().kingOf(Color.Black));
+    }
 }

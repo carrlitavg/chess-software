@@ -19,6 +19,65 @@ public record Board(Map<Square, Piece> pieces) {
         return new Board(piecesAfter(from, to));
     }
 
+    public Board play(Move move) {
+        if (isCastling(move)) {
+            return move(move.from(), move.to()).move(rookFrom(move), rookTo(move));
+        } else if (isEnPassant(move)) {
+            return move(move.from(), move.to()).without(new Square(move.to().file(), move.from().rank()));
+        } else if (isPromotion(move)) {
+            return move(move.from(), move.to()).with(move.to(), move.promotion().pieceOf(pieceAt(move.from()).color()));
+        } else {
+            return move(move.from(), move.to());
+        }
+    }
+
+    public Board with(Square square, Piece piece) {
+        Map<Square, Piece> result = new HashMap<>(pieces);
+        result.put(square, piece);
+        return new Board(result);
+    }
+
+    public Board without(Square square) {
+        Map<Square, Piece> result = new HashMap<>(pieces);
+        result.remove(square);
+        return new Board(result);
+    }
+
+    public Square kingOf(Color color) {
+        return pieces.keySet().stream()
+                .filter(square -> pieceAt(square).isKing() && pieceAt(square).color() == color)
+                .findFirst()
+                .orElseThrow();
+    }
+
+    private boolean isCastling(Move move) {
+        return pieceAt(move.from()).isKing() && move.fileDistance() == 2;
+    }
+
+    private boolean isEnPassant(Move move) {
+        return pieceAt(move.from()).isPawn() && move.fileDistance() == 1 && pieceAt(move.to()) == null;
+    }
+
+    private boolean isPromotion(Move move) {
+        return pieceAt(move.from()).isPawn() && (move.to().rank() == Rank.R1 || move.to().rank() == Rank.R8);
+    }
+
+    private Square rookFrom(Move move) {
+        if (move.to().file() == File.G) {
+            return new Square(File.H, move.from().rank());
+        } else {
+            return new Square(File.A, move.from().rank());
+        }
+    }
+
+    private Square rookTo(Move move) {
+        if (move.to().file() == File.G) {
+            return new Square(File.F, move.from().rank());
+        } else {
+            return new Square(File.D, move.from().rank());
+        }
+    }
+
     private Map<Square, Piece> piecesAfter(Square from, Square to) {
         Map<Square, Piece> result = new HashMap<>(pieces);
         result.put(to, result.remove(from));
