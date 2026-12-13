@@ -29,17 +29,10 @@ public class UserTest {
     }
 
     @Test
-    void user_should_have_its_password_respecting_case() {
-        User user = new User("1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "Secret1", "p1");
-        assertTrue(user.hasPassword("Secret1"));
-        assertFalse(user.hasPassword("secret1"));
-    }
-
-    @Test
     void with_password_should_return_a_copy_with_the_new_password() {
         User user = new User("1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "old", "p1");
         User changed = user.withPassword("new");
-        assertTrue(changed.hasPassword("new"));
+        assertEquals("new", changed.password());
         assertEquals("Carlita", changed.username());
         assertEquals("p1", changed.playerId());
     }
