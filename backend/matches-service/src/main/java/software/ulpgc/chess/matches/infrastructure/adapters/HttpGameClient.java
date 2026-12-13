@@ -41,13 +41,13 @@ public class HttpGameClient implements GameClient {
     }
 
     private HttpRequest createRequest() {
-        return HttpRequest.newBuilder(URI.create(address + "/games"))
+        return HttpRequest.newBuilder(URI.create(address + "/v2/games"))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
     }
 
     private HttpRequest moveRequest(String gameId, String from, String to) {
-        return HttpRequest.newBuilder(URI.create(address + "/games/" + gameId + "/moves?from=" + from + "&to=" + to))
+        return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/moves?from=" + from + "&to=" + to))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
     }
