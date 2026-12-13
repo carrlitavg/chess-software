@@ -20,7 +20,13 @@ public class KingRuleTest {
     @Test
     void king_should_not_move_two_squares() {
         assertFalse(rule.check(Position.initial(), new Move(at("e1"), at("e3"))));
-        assertFalse(rule.check(Position.initial(), new Move(at("e1"), at("g1"))));
+        assertFalse(rule.check(Position.initial(), new Move(at("e1"), at("e4"))));
+    }
+
+    @Test
+    void king_should_be_allowed_two_squares_sideways_to_castle() {
+        assertTrue(rule.check(Position.initial(), new Move(at("e1"), at("g1"))));
+        assertTrue(rule.check(Position.initial(), new Move(at("e1"), at("c1"))));
     }
 
     @Test
