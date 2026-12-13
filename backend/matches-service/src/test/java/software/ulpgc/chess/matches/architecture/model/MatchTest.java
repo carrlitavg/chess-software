@@ -93,4 +93,11 @@ class MatchTest {
         assertTrue(match.isFinished());
         assertEquals("black", match.winnerId());
     }
+
+    @Test
+    void finished_match_has_the_given_winner() {
+        Match match = Match.open("m1", "white", ClockMode.Blitz).join("black", "g1", CLOCK).finish("black");
+        assertTrue(match.isFinished());
+        assertEquals("black", match.winnerId());
+    }
 }
