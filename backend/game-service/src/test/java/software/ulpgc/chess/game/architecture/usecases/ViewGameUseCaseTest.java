@@ -2,7 +2,7 @@ package software.ulpgc.chess.game.architecture.usecases;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import software.ulpgc.chess.game.architecture.domain.Referee;
+import software.ulpgc.chess.game.architecture.domain.Arbiter;
 import software.ulpgc.chess.game.architecture.domain.TurnRule;
 import software.ulpgc.chess.game.architecture.model.Game;
 import software.ulpgc.chess.game.architecture.model.GameReport;
@@ -25,7 +25,7 @@ public class ViewGameUseCaseTest {
         FileGameStore store = new FileGameStore(folder);
         Game game = Game.empty().add(new Move(at("e2"), at("e4")));
         store.save("game1", game);
-        GameReport report = new ViewGameUseCase(store, new Referee(List.of(new TurnRule()))).execute("game1");
+        GameReport report = new ViewGameUseCase(store, new Arbiter(List.of(new TurnRule()))).execute("game1");
         assertEquals(game.moves(), report.moves());
         assertEquals(GameStatus.Playing, report.status());
     }

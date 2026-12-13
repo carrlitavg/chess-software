@@ -18,8 +18,8 @@ public class Main {
     static void main(String[] args) {
         new Webservice(args[0], Integer.parseInt(args[1]),
                 new CreateGameEndPoint(new CreateGameUseCase(store())),
-                new ViewGameEndPoint(new ViewGameUseCase(store(), referee())),
-                new MovePieceEndPoint(new MovePieceUseCase(store(), referee()))
+                new ViewGameEndPoint(new ViewGameUseCase(store(), arbiter())),
+                new MovePieceEndPoint(new MovePieceUseCase(store(), arbiter()))
         ).start();
     }
 
@@ -27,8 +27,8 @@ public class Main {
         return new FileGameStore(Path.of("games"));
     }
 
-    private static Referee referee() {
-        return new Referee(rules());
+    private static Arbiter arbiter() {
+        return new Arbiter(rules());
     }
 
     private static List<Rule> rules() {

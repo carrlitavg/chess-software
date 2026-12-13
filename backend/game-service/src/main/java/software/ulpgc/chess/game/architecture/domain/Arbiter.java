@@ -6,11 +6,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
 
-public class Referee {
+public class Arbiter {
     private final List<Rule> rules;
     private final Threats threats = new Threats();
 
-    public Referee(List<Rule> rules) {
+    public Arbiter(List<Rule> rules) {
         this.rules = rules;
     }
 
