@@ -1,5 +1,6 @@
 package software.ulpgc.chess.matches.infrastructure.adapters;
 
+import com.google.gson.JsonParser;
 import software.ulpgc.chess.matches.architecture.domain.InvalidMoveException;
 import software.ulpgc.chess.matches.architecture.ports.GameClient;
 
@@ -24,10 +25,16 @@ public class HttpGameClient implements GameClient {
     }
 
     @Override
-    public void move(String gameId, String from, String to) {
-        if (send(moveRequest(gameId, from, to)).statusCode() == 400) {
+    public String move(String gameId, String from, String to) {
+        HttpResponse<String> response = send(moveRequest(gameId, from, to));
+        if (response.statusCode() == 400) {
             throw new InvalidMoveException("Invalid move: " + from + " " + to);
         }
+        return statusOf(response.body());
+    }
+
+    private String statusOf(String report) {
+        return JsonParser.parseString(report).getAsJsonObject().get("status").getAsString();
     }
 
     private HttpResponse<String> send(HttpRequest request) {
