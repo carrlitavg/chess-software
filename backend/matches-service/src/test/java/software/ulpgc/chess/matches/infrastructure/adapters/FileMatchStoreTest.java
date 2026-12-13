@@ -3,10 +3,12 @@ package software.ulpgc.chess.matches.infrastructure.adapters;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import software.ulpgc.chess.clock.architecture.model.ClockMode;
+import software.ulpgc.chess.clock.architecture.model.ClockState;
 import software.ulpgc.chess.matches.architecture.domain.MatchNotFoundException;
 import software.ulpgc.chess.matches.architecture.model.Match;
 
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,7 +20,7 @@ public class FileMatchStoreTest {
     @Test
     void should_load_the_same_match_it_saved() {
         FileMatchStore store = new FileMatchStore(folder);
-        Match match = Match.open("match1", "white", ClockMode.Blitz).join("black", "game1");
+        Match match = Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
         store.save(match);
         assertEquals(match, store.load("match1"));
     }
@@ -36,7 +38,7 @@ public class FileMatchStoreTest {
     void saving_again_should_replace_the_old_match() {
         FileMatchStore store = new FileMatchStore(folder);
         store.save(Match.open("match1", "white", ClockMode.Blitz));
-        Match match = Match.open("match1", "white", ClockMode.Blitz).join("black", "game1");
+        Match match = Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
         store.save(match);
         assertEquals(match, store.load("match1"));
     }

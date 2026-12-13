@@ -1,22 +1,27 @@
 package software.ulpgc.chess.matches.architecture.model;
 
 import software.ulpgc.chess.clock.architecture.model.ClockMode;
+import software.ulpgc.chess.clock.architecture.model.ClockState;
 
-public record Match(String id, String whiteId, String blackId, String gameId, ClockMode clockMode, String winnerId, String turnId) {
+public record Match(String id, String whiteId, String blackId, String gameId, ClockMode clockMode, ClockState clock, String winnerId, String turnId) {
     public static Match open(String id, String whiteId, ClockMode clockMode) {
-        return new Match(id, whiteId, null, null, clockMode, null, null);
+        return new Match(id, whiteId, null, null, clockMode, null, null, null);
     }
 
-    public Match join(String blackId, String gameId) {
-        return new Match(id, whiteId, blackId, gameId, clockMode, null, whiteId);
+    public Match join(String blackId, String gameId, ClockState clock) {
+        return new Match(id, whiteId, blackId, gameId, clockMode, clock, null, whiteId);
     }
 
     public Match leave(String playerId) {
-        return new Match(id, whiteId, blackId, gameId, clockMode, opponentOf(playerId), turnId);
+        return new Match(id, whiteId, blackId, gameId, clockMode, clock, opponentOf(playerId), turnId);
     }
 
-    public Match nextTurn() {
-        return new Match(id, whiteId, blackId, gameId, clockMode, winnerId, opponentOf(turnId));
+    public Match nextTurn(ClockState clock) {
+        return new Match(id, whiteId, blackId, gameId, clockMode, clock, winnerId, opponentOf(turnId));
+    }
+
+    public Match timeOut() {
+        return new Match(id, whiteId, blackId, gameId, clockMode, clock, opponentOf(turnId), turnId);
     }
 
     public boolean isTurnOf(String playerId) {

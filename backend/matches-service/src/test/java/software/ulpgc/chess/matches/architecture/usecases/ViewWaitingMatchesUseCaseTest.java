@@ -3,10 +3,12 @@ package software.ulpgc.chess.matches.architecture.usecases;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import software.ulpgc.chess.clock.architecture.model.ClockMode;
+import software.ulpgc.chess.clock.architecture.model.ClockState;
 import software.ulpgc.chess.matches.architecture.model.Match;
 import software.ulpgc.chess.matches.infrastructure.adapters.FileMatchStore;
 
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,7 +22,7 @@ public class ViewWaitingMatchesUseCaseTest {
         FileMatchStore store = new FileMatchStore(folder);
         Match waiting = Match.open("match1", "white", ClockMode.Blitz);
         store.save(waiting);
-        store.save(Match.open("match2", "other", ClockMode.Rapid).join("black", "game1"));
+        store.save(Match.open("match2", "other", ClockMode.Rapid).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now())));
         assertEquals(List.of(waiting), new ViewWaitingMatchesUseCase(store).execute());
     }
 

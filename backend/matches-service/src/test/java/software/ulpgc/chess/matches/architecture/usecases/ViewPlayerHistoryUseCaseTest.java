@@ -3,10 +3,12 @@ package software.ulpgc.chess.matches.architecture.usecases;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import software.ulpgc.chess.clock.architecture.model.ClockMode;
+import software.ulpgc.chess.clock.architecture.model.ClockState;
 import software.ulpgc.chess.matches.architecture.model.Match;
 import software.ulpgc.chess.matches.infrastructure.adapters.FileMatchStore;
 
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,8 +20,8 @@ public class ViewPlayerHistoryUseCaseTest {
     @Test
     void should_return_the_played_matches_of_the_player_with_white_or_black() {
         FileMatchStore store = new FileMatchStore(folder);
-        Match asWhite = Match.open("match1", "ana", ClockMode.Blitz).join("luis", "game1");
-        Match asBlack = Match.open("match2", "luis", ClockMode.Rapid).join("ana", "game2").leave("ana");
+        Match asWhite = Match.open("match1", "ana", ClockMode.Blitz).join("luis", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
+        Match asBlack = Match.open("match2", "luis", ClockMode.Rapid).join("ana", "game2", ClockState.start(ClockMode.Blitz, Instant.now())).leave("ana");
         store.save(asWhite);
         store.save(asBlack);
         List<Match> history = new ViewPlayerHistoryUseCase(store).execute("ana");
@@ -32,7 +34,7 @@ public class ViewPlayerHistoryUseCaseTest {
     void should_not_return_waiting_matches_nor_matches_of_other_players() {
         FileMatchStore store = new FileMatchStore(folder);
         store.save(Match.open("match1", "ana", ClockMode.Blitz));
-        store.save(Match.open("match2", "luis", ClockMode.Blitz).join("pepe", "game1"));
+        store.save(Match.open("match2", "luis", ClockMode.Blitz).join("pepe", "game1", ClockState.start(ClockMode.Blitz, Instant.now())));
         assertTrue(new ViewPlayerHistoryUseCase(store).execute("ana").isEmpty());
     }
 }
