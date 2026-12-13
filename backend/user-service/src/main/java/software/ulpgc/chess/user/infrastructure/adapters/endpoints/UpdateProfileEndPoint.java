@@ -2,8 +2,8 @@ package software.ulpgc.chess.user.infrastructure.adapters.endpoints;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import software.ulpgc.chess.user.architecture.domain.InvalidSessionException;
 import software.ulpgc.chess.user.architecture.domain.UserNotFoundException;
-import software.ulpgc.chess.user.architecture.domain.WrongPasswordException;
 import software.ulpgc.chess.user.architecture.model.Gender;
 import software.ulpgc.chess.user.architecture.usecases.UpdateProfileUseCase;
 
@@ -17,12 +17,12 @@ public class UpdateProfileEndPoint implements Handler {
     @Override
     public void handle(Context context) {
         try {
-            useCase.execute(idOf(context), passwordOf(context), nameOf(context), genderOf(context), ageOf(context), photoOf(context));
+            useCase.execute(idOf(context), sessionOf(context), nameOf(context), genderOf(context), ageOf(context), photoOf(context));
         } catch (UserNotFoundException e) {
             context.status(404);
             context.result(e.getMessage());
-        } catch (WrongPasswordException e) {
-            context.status(403);
+        } catch (InvalidSessionException e) {
+            context.status(401);
             context.result(e.getMessage());
         } catch (IllegalArgumentException e) {
             context.status(400);
@@ -34,8 +34,8 @@ public class UpdateProfileEndPoint implements Handler {
         return context.pathParam("id");
     }
 
-    private String passwordOf(Context context) {
-        return context.formParam("password");
+    private String sessionOf(Context context) {
+        return context.formParam("session");
     }
 
     private String nameOf(Context context) {
