@@ -17,7 +17,7 @@ public class LogoutUseCaseTest {
     @Test
     void after_logout_the_session_should_not_exist() {
         FileSessionStore store = new FileSessionStore(folder);
-        store.save(new Session("session1", "user1"));
+        store.save(new Session("session1", "user1", System.currentTimeMillis()));
         new LogoutUseCase(store).execute("session1");
         assertThrows(SessionNotFoundException.class, () -> store.load("session1"));
     }

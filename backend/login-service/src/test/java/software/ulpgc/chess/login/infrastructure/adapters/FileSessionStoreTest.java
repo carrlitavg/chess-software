@@ -16,7 +16,7 @@ public class FileSessionStoreTest {
     @Test
     void should_load_the_same_session_it_saved() {
         FileSessionStore store = new FileSessionStore(folder);
-        Session session = new Session("session1", "user1");
+        Session session = new Session("session1", "user1", System.currentTimeMillis());
         store.save(session);
         assertEquals(session, store.load("session1"));
     }
@@ -30,7 +30,7 @@ public class FileSessionStoreTest {
     @Test
     void a_deleted_session_should_not_be_found() {
         FileSessionStore store = new FileSessionStore(folder);
-        store.save(new Session("session1", "user1"));
+        store.save(new Session("session1", "user1", System.currentTimeMillis()));
         store.delete("session1");
         assertThrows(SessionNotFoundException.class, () -> store.load("session1"));
     }
