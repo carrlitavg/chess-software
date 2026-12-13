@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import software.ulpgc.chess.game.architecture.domain.*;
 import software.ulpgc.chess.game.architecture.model.Game;
+import software.ulpgc.chess.game.architecture.model.GameReport;
+import software.ulpgc.chess.game.architecture.model.GameStatus;
 import software.ulpgc.chess.game.architecture.model.Move;
 import software.ulpgc.chess.game.infrastructure.adapters.FileGameStore;
 
@@ -17,13 +19,15 @@ public class MovePieceUseCaseTest {
     @TempDir
     Path folder;
 
-    private final List<Rule> rules = List.of(new TurnRule(), new CaptureRule(), new PawnRule(), new KnightRule());
+    private final Referee referee = new Referee(List.of(new TurnRule(), new CaptureRule(), new KnightRule(), new KingRule(),
+            new RookRule(), new BishopRule(), new QueenRule(), new PawnRule(), new CastlingRule(), new KingSafetyRule()));
 
     @Test
     void valid_move_should_be_saved() {
         FileGameStore store = new FileGameStore(folder);
         store.save("game1", Game.empty());
-        new MovePieceUseCase(store, rules).execute("game1", new Move(at("e2"), at("e4")));
+        GameReport report = new MovePieceUseCase(store, referee).execute("game1", new Move(at("e2"), at("e4")));
+        assertEquals(GameStatus.Playing, report.status());
         assertEquals(Game.empty().add(new Move(at("e2"), at("e4"))), store.load("game1"));
     }
 
@@ -31,8 +35,18 @@ public class MovePieceUseCaseTest {
     void invalid_move_should_throw_and_not_be_saved() {
         FileGameStore store = new FileGameStore(folder);
         store.save("game1", Game.empty());
-        MovePieceUseCase useCase = new MovePieceUseCase(store, rules);
+        MovePieceUseCase useCase = new MovePieceUseCase(store, referee);
         assertThrows(InvalidMoveException.class, () -> useCase.execute("game1", new Move(at("e7"), at("e5"))));
         assertEquals(Game.empty(), store.load("game1"));
+    }
+
+    @Test
+    void after_checkmate_the_report_should_say_so() {
+        FileGameStore store = new FileGameStore(folder);
+        store.save("game1", Game.empty()
+                .add(new Move(at("f2"), at("f3"))).add(new Move(at("e7"), at("e5")))
+                .add(new Move(at("g2"), at("g4"))));
+        GameReport report = new MovePieceUseCase(store, referee).execute("game1", new Move(at("d8"), at("h4")));
+        assertEquals(GameStatus.Checkmate, report.status());
     }
 }
