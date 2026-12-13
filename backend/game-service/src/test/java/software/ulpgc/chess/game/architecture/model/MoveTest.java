@@ -31,4 +31,14 @@ public class MoveTest {
         assertTrue(new Move(at("c1"), at("h6")).isDiagonal());
         assertFalse(new Move(at("c1"), at("c6")).isDiagonal());
     }
+
+    @Test
+    void move_without_promotion_should_promote_to_queen() {
+        assertEquals(Promotion.Queen, new Move(at("e7"), at("e8")).promotion());
+    }
+
+    @Test
+    void move_should_keep_the_chosen_promotion() {
+        assertEquals(Promotion.Knight, new Move(at("e7"), at("e8"), Promotion.Knight).promotion());
+    }
 }
