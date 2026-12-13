@@ -2,6 +2,7 @@ package software.ulpgc.chess.matches.infrastructure.adapters.endpoints;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import software.ulpgc.chess.clock.architecture.domain.TimeOutException;
 import software.ulpgc.chess.matches.architecture.domain.*;
 import software.ulpgc.chess.matches.architecture.usecases.MoveInMatchUseCase;
 
@@ -22,7 +23,7 @@ public class MoveInMatchEndPoint implements Handler {
         } catch (NotMatchPlayerException e) {
             context.status(403);
             context.result(e.getMessage());
-        } catch (MatchNotStartedException | MatchFinishedException | NotPlayerTurnException e) {
+        } catch (MatchNotStartedException | MatchFinishedException | NotPlayerTurnException | TimeOutException e) {
             context.status(409);
             context.result(e.getMessage());
         } catch (InvalidMoveException e) {
