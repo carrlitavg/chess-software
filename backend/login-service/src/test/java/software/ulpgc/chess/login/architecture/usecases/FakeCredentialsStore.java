@@ -8,6 +8,6 @@ import java.util.List;
 public class FakeCredentialsStore implements CredentialsStore {
     @Override
     public List<Credentials> loadAll() {
-        return List.of(new Credentials("user1", "Carlita", "1234"));
+        return List.of(new Credentials("user1", "Carlita", "hashed-1234"));
     }
 }
