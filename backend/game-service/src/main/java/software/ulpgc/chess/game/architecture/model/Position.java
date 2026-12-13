@@ -6,9 +6,9 @@ import java.util.stream.Collectors;
 import static software.ulpgc.chess.game.architecture.model.Color.White;
 import static software.ulpgc.chess.game.architecture.model.Square.at;
 
-public record Position(Board board, Color turn, Set<Square> castlingRooks, Square enPassant) {
+public record Position(Board board, Color turn, Set<Square> castlingRights, Square enPassantTarget) {
     public Position {
-        castlingRooks = Set.copyOf(castlingRooks);
+        castlingRights = Set.copyOf(castlingRights);
     }
 
     public static Position initial() {
@@ -16,15 +16,15 @@ public record Position(Board board, Color turn, Set<Square> castlingRooks, Squar
     }
 
     public Position next(Move move) {
-        return new Position(board.play(move), turn.opposite(), castlingRooksAfter(move), enPassantAfter(move));
+        return new Position(board.play(move), turn.opposite(), castlingRightsAfter(move), enPassantTargetAfter(move));
     }
 
     public boolean canCastleWith(Square rook) {
-        return castlingRooks.contains(rook);
+        return castlingRights.contains(rook);
     }
 
-    private Set<Square> castlingRooksAfter(Move move) {
-        return castlingRooks.stream()
+    private Set<Square> castlingRightsAfter(Move move) {
+        return castlingRights.stream()
                 .filter(rook -> !isTouchedBy(rook, move))
                 .collect(Collectors.toSet());
     }
@@ -37,7 +37,7 @@ public record Position(Board board, Color turn, Set<Square> castlingRooks, Squar
         return new Square(File.E, rook.rank());
     }
 
-    private Square enPassantAfter(Move move) {
+    private Square enPassantTargetAfter(Move move) {
         if (board.pieceAt(move.from()).isPawn() && move.rankDistance() == 2) {
             return move.from().towards(move.to());
         } else {

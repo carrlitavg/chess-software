@@ -31,8 +31,8 @@ public class PositionTest {
 
     @Test
     void a_pawn_moving_two_squares_should_leave_an_en_passant_square() {
-        assertEquals(at("e3"), Position.initial().next(new Move(at("e2"), at("e4"))).enPassant());
-        assertNull(Position.initial().next(new Move(at("e2"), at("e3"))).enPassant());
+        assertEquals(at("e3"), Position.initial().next(new Move(at("e2"), at("e4"))).enPassantTarget());
+        assertNull(Position.initial().next(new Move(at("e2"), at("e3"))).enPassantTarget());
     }
 
     @Test

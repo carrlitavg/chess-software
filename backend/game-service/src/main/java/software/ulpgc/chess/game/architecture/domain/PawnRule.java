@@ -32,7 +32,7 @@ public class PawnRule implements Rule {
     }
 
     private boolean hasTarget(Position position, Square square) {
-        return position.board().pieceAt(square) != null || square.equals(position.enPassant());
+        return position.board().pieceAt(square) != null || square.equals(position.enPassantTarget());
     }
 
     private int steps(Move move, Color color) {
