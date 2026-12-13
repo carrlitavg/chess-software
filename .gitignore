@@ -11,11 +11,11 @@ bin/
 .war
 .zip
 .exe
-games/
-players/
-matches/
-users/
-sessions/
+/games/
+/players/
+/matches/
+/users/
+/sessions/
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
