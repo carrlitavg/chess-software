@@ -18,21 +18,20 @@ public class ChangePasswordUseCaseTest {
     @Test
     void with_the_right_password_it_should_change() {
         FileUserStore store = storeWithUser();
-        new ChangePasswordUseCase(store).execute("user1", "1234", "abcd");
-        assertTrue(store.load("user1").hasPassword("abcd"));
-        assertFalse(store.load("user1").hasPassword("1234"));
+        new ChangePasswordUseCase(store, new FakePasswordHasher()).execute("user1", "1234", "abcd");
+        assertEquals("hashed-abcd", store.load("user1").password());
     }
 
     @Test
     void with_a_wrong_password_it_should_not_change() {
         FileUserStore store = storeWithUser();
-        assertThrows(WrongPasswordException.class, () -> new ChangePasswordUseCase(store).execute("user1", "wrong", "abcd"));
-        assertTrue(store.load("user1").hasPassword("1234"));
+        assertThrows(WrongPasswordException.class, () -> new ChangePasswordUseCase(store, new FakePasswordHasher()).execute("user1", "wrong", "abcd"));
+        assertEquals("hashed-1234", store.load("user1").password());
     }
 
     private FileUserStore storeWithUser() {
         FileUserStore store = new FileUserStore(folder);
-        store.save(new User("user1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "player1"));
+        store.save(new User("user1", "Carlita", "Carla", Gender.FEMALE, 20, "https://photo.png", "hashed-1234", "player1"));
         return store;
     }
 }
