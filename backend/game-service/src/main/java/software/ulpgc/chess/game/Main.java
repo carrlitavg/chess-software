@@ -9,7 +9,9 @@ import software.ulpgc.chess.game.infrastructure.adapters.FileGameStore;
 import software.ulpgc.chess.game.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.CreateGameEndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.MovePieceEndPoint;
+import software.ulpgc.chess.game.infrastructure.adapters.endpoints.MovePieceV1EndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.ViewGameEndPoint;
+import software.ulpgc.chess.game.infrastructure.adapters.endpoints.ViewGameV1EndPoint;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -18,6 +20,8 @@ public class Main {
     static void main(String[] args) {
         new Webservice(args[0], Integer.parseInt(args[1]),
                 new CreateGameEndPoint(new CreateGameUseCase(store())),
+                new ViewGameV1EndPoint(new ViewGameUseCase(store(), arbiter())),
+                new MovePieceV1EndPoint(new MovePieceUseCase(store(), arbiter())),
                 new ViewGameEndPoint(new ViewGameUseCase(store(), arbiter())),
                 new MovePieceEndPoint(new MovePieceUseCase(store(), arbiter()))
         ).start();
