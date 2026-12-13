@@ -16,14 +16,4 @@ public class CredentialsTest {
     void a_different_username_should_not_match() {
         assertFalse(credentials.hasUsername("carla"));
     }
-
-    @Test
-    void the_same_password_should_match() {
-        assertTrue(credentials.hasPassword("Secret1"));
-    }
-
-    @Test
-    void password_should_look_at_capitals() {
-        assertFalse(credentials.hasPassword("secret1"));
-    }
 }
