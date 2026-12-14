@@ -5,7 +5,7 @@ import software.ulpgc.chess.clock.infrastructure.adapters.SystemTimeReader;
 import software.ulpgc.chess.matches.architecture.ports.GameClient;
 import software.ulpgc.chess.matches.architecture.ports.MatchStore;
 import software.ulpgc.chess.matches.architecture.usecases.*;
-import software.ulpgc.chess.matches.infrastructure.adapters.FileMatchStore;
+import software.ulpgc.chess.matches.infrastructure.adapters.SqliteMatchStore;
 import software.ulpgc.chess.matches.infrastructure.adapters.HttpGameClient;
 import software.ulpgc.chess.matches.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.matches.infrastructure.adapters.endpoints.*;
@@ -27,7 +27,7 @@ public class Main {
     }
 
     private static MatchStore store() {
-        return new FileMatchStore(Path.of("matches"));
+        return new SqliteMatchStore(Path.of("matches.db"));
     }
 
     private static GameClient gameClient(String address) {
