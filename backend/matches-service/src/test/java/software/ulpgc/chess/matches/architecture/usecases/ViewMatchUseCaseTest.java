@@ -8,6 +8,7 @@ import software.ulpgc.chess.matches.architecture.model.Match;
 import software.ulpgc.chess.matches.infrastructure.adapters.FileMatchStore;
 
 import java.nio.file.Path;
+import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,7 +19,7 @@ public class ViewMatchUseCaseTest {
     @Test
     void should_return_the_saved_match() {
         FileMatchStore store = new FileMatchStore(folder);
-        Match match = Match.open("match1", "white", ClockMode.Classical);
+        Match match = Match.open("match1", "white", ClockMode.Classical, Instant.EPOCH);
         store.save(match);
         assertEquals(match, new ViewMatchUseCase(store).execute("match1"));
     }

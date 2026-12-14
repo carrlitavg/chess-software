@@ -21,7 +21,7 @@ public class JoinMatchUseCaseTest {
     @Test
     void joining_should_save_the_black_player_and_the_new_game() {
         FileMatchStore store = new FileMatchStore(folder);
-        String matchId = new OpenMatchUseCase(store).execute("white", ClockMode.Blitz);
+        String matchId = new OpenMatchUseCase(store, new FakeTimeReader()).execute("white", ClockMode.Blitz);
         String gameId = new JoinMatchUseCase(store, new FakeGameClient(), new FakeTimeReader()).execute(matchId, "black");
         Match match = store.load(matchId);
         assertEquals("game1", gameId);
@@ -33,7 +33,7 @@ public class JoinMatchUseCaseTest {
     @Test
     void joining_should_start_the_clock_with_white_turn() {
         FileMatchStore store = new FileMatchStore(folder);
-        String matchId = new OpenMatchUseCase(store).execute("white", ClockMode.Blitz);
+        String matchId = new OpenMatchUseCase(store, new FakeTimeReader()).execute("white", ClockMode.Blitz);
         new JoinMatchUseCase(store, new FakeGameClient(), new FakeTimeReader()).execute(matchId, "black");
         ClockState clock = store.load(matchId).clock();
         assertEquals(ClockMode.Blitz.initialTime(), clock.white());
@@ -43,7 +43,7 @@ public class JoinMatchUseCaseTest {
     @Test
     void joining_a_full_match_should_fail() {
         FileMatchStore store = new FileMatchStore(folder);
-        String matchId = new OpenMatchUseCase(store).execute("white", ClockMode.Blitz);
+        String matchId = new OpenMatchUseCase(store, new FakeTimeReader()).execute("white", ClockMode.Blitz);
         JoinMatchUseCase useCase = new JoinMatchUseCase(store, new FakeGameClient(), new FakeTimeReader());
         useCase.execute(matchId, "black");
         assertThrows(MatchFullException.class, () -> useCase.execute(matchId, "other"));

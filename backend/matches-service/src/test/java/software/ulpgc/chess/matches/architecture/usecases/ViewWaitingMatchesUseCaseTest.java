@@ -20,9 +20,9 @@ public class ViewWaitingMatchesUseCaseTest {
     @Test
     void should_return_only_the_matches_waiting_for_a_rival() {
         FileMatchStore store = new FileMatchStore(folder);
-        Match waiting = Match.open("match1", "white", ClockMode.Blitz);
+        Match waiting = Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH);
         store.save(waiting);
-        store.save(Match.open("match2", "other", ClockMode.Rapid).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now())));
+        store.save(Match.open("match2", "other", ClockMode.Rapid, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now())));
         assertEquals(List.of(waiting), new ViewWaitingMatchesUseCase(store).execute());
     }
 

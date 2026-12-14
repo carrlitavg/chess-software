@@ -20,8 +20,8 @@ public class ViewPlayerHistoryUseCaseTest {
     @Test
     void should_return_the_played_matches_of_the_player_with_white_or_black() {
         FileMatchStore store = new FileMatchStore(folder);
-        Match asWhite = Match.open("match1", "ana", ClockMode.Blitz).join("luis", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
-        Match asBlack = Match.open("match2", "luis", ClockMode.Rapid).join("ana", "game2", ClockState.start(ClockMode.Blitz, Instant.now())).leave("ana");
+        Match asWhite = Match.open("match1", "ana", ClockMode.Blitz, Instant.EPOCH).join("luis", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
+        Match asBlack = Match.open("match2", "luis", ClockMode.Rapid, Instant.EPOCH).join("ana", "game2", ClockState.start(ClockMode.Blitz, Instant.now())).leave("ana");
         store.save(asWhite);
         store.save(asBlack);
         List<Match> history = new ViewPlayerHistoryUseCase(store).execute("ana");
@@ -33,8 +33,8 @@ public class ViewPlayerHistoryUseCaseTest {
     @Test
     void should_not_return_waiting_matches_nor_matches_of_other_players() {
         FileMatchStore store = new FileMatchStore(folder);
-        store.save(Match.open("match1", "ana", ClockMode.Blitz));
-        store.save(Match.open("match2", "luis", ClockMode.Blitz).join("pepe", "game1", ClockState.start(ClockMode.Blitz, Instant.now())));
+        store.save(Match.open("match1", "ana", ClockMode.Blitz, Instant.EPOCH));
+        store.save(Match.open("match2", "luis", ClockMode.Blitz, Instant.EPOCH).join("pepe", "game1", ClockState.start(ClockMode.Blitz, Instant.now())));
         assertTrue(new ViewPlayerHistoryUseCase(store).execute("ana").isEmpty());
     }
 }

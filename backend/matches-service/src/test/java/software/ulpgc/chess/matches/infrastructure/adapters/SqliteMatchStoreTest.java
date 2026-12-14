@@ -20,7 +20,7 @@ public class SqliteMatchStoreTest {
     @Test
     void should_load_the_same_match_it_saved() {
         SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
-        Match match = Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
+        Match match = Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
         store.save(match);
         assertEquals(match, store.load("match1"));
     }
@@ -28,7 +28,7 @@ public class SqliteMatchStoreTest {
     @Test
     void should_load_a_waiting_match_without_black_player_nor_game() {
         SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
-        Match match = Match.open("match1", "white", ClockMode.Rapid);
+        Match match = Match.open("match1", "white", ClockMode.Rapid, Instant.EPOCH);
         store.save(match);
         assertEquals(match, store.load("match1"));
         assertTrue(store.load("match1").isWaiting());
@@ -37,8 +37,8 @@ public class SqliteMatchStoreTest {
     @Test
     void saving_again_should_replace_the_old_match() {
         SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
-        store.save(Match.open("match1", "white", ClockMode.Blitz));
-        Match match = Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
+        store.save(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH));
+        Match match = Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, Instant.now()));
         store.save(match);
         assertEquals(match, store.load("match1"));
     }
@@ -52,8 +52,8 @@ public class SqliteMatchStoreTest {
     @Test
     void load_all_should_return_every_saved_match() {
         SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
-        Match first = Match.open("match1", "white", ClockMode.Blitz);
-        Match second = Match.open("match2", "other", ClockMode.Rapid);
+        Match first = Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH);
+        Match second = Match.open("match2", "other", ClockMode.Rapid, Instant.EPOCH);
         store.save(first);
         store.save(second);
         List<Match> matches = store.loadAll();
@@ -71,7 +71,7 @@ public class SqliteMatchStoreTest {
     @Test
     void a_deleted_match_cannot_be_loaded() {
         SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
-        store.save(Match.open("match1", "white", ClockMode.Blitz));
+        store.save(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH));
         store.delete("match1");
         assertThrows(MatchNotFoundException.class, () -> store.load("match1"));
     }

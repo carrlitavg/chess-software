@@ -15,6 +15,7 @@ import software.ulpgc.chess.matches.infrastructure.adapters.FileMatchStore;
 
 import java.nio.file.Path;
 import java.time.Duration;
+import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,46 +26,46 @@ public class MoveInMatchUseCaseTest {
 
     @Test
     void after_white_moves_it_is_black_turn() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         useCase(store).execute("match1", "white", "e2", "e4");
         assertTrue(store.load("match1").isTurnOf("black"));
     }
 
     @Test
     void someone_who_does_not_play_cannot_move() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         assertThrows(NotMatchPlayerException.class, () -> useCase(store).execute("match1", "other", "e2", "e4"));
     }
 
     @Test
     void nobody_can_move_in_a_match_without_rival() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH));
         assertThrows(MatchNotStartedException.class, () -> useCase(store).execute("match1", "white", "e2", "e4"));
     }
 
     @Test
     void nobody_can_move_in_a_finished_match() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())).leave("black"));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())).leave("black"));
         assertThrows(MatchFinishedException.class, () -> useCase(store).execute("match1", "white", "e2", "e4"));
     }
 
     @Test
     void black_cannot_move_in_white_turn() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         assertThrows(NotPlayerTurnException.class, () -> useCase(store).execute("match1", "black", "e7", "e5"));
         assertTrue(store.load("match1").isTurnOf("white"));
     }
 
     @Test
     void after_white_moves_the_clock_runs_for_black() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         useCase(store).execute("match1", "white", "e2", "e4");
         assertEquals(ClockSide.Black, store.load("match1").clock().turn());
     }
 
     @Test
     void when_white_runs_out_of_time_black_wins() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         timeReader.advance(Duration.ofMinutes(4));
         assertThrows(TimeOutException.class, () -> useCase(store).execute("match1", "white", "e2", "e4"));
         assertEquals("black", store.load("match1").winnerId());
@@ -72,14 +73,14 @@ public class MoveInMatchUseCaseTest {
 
     @Test
     void after_checkmate_the_player_who_moved_wins() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         new MoveInMatchUseCase(store, new FakeGameClient("Checkmate"), timeReader).execute("match1", "white", "d1", "h5");
         assertEquals("white", store.load("match1").winnerId());
     }
 
     @Test
     void after_stalemate_the_match_is_a_draw() {
-        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
+        FileMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         new MoveInMatchUseCase(store, new FakeGameClient("Stalemate"), timeReader).execute("match1", "white", "d1", "h5");
         assertEquals(Match.DRAW, store.load("match1").winnerId());
     }

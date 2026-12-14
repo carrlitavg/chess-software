@@ -9,14 +9,15 @@ import software.ulpgc.chess.matches.architecture.ports.MatchStore;
 
 import java.nio.file.Path;
 import java.sql.*;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
 public class SqliteMatchStore implements MatchStore {
     private static final String CREATE = "CREATE TABLE IF NOT EXISTS matches (id TEXT PRIMARY KEY, white_id TEXT NOT NULL, black_id TEXT, " +
-            "game_id TEXT, clock_mode TEXT NOT NULL, clock TEXT, winner_id TEXT, turn_id TEXT)";
-    private static final String SAVE = "INSERT OR REPLACE INTO matches (id, white_id, black_id, game_id, clock_mode, clock, winner_id, turn_id) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            "game_id TEXT, clock_mode TEXT NOT NULL, clock TEXT, winner_id TEXT, turn_id TEXT, opened_at TEXT NOT NULL)";
+    private static final String SAVE = "INSERT OR REPLACE INTO matches (id, white_id, black_id, game_id, clock_mode, clock, winner_id, turn_id, opened_at) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
     private static final String LOAD = "SELECT * FROM matches WHERE id = ?";
     private static final String LOAD_ALL = "SELECT * FROM matches";
     private static final String DELETE = "DELETE FROM matches WHERE id = ?";
@@ -31,7 +32,7 @@ public class SqliteMatchStore implements MatchStore {
     @Override
     public void save(Match match) {
         update(SAVE, match.id(), match.whiteId(), match.blackId(), match.gameId(), match.clockMode().name(),
-                gson.toJson(match.clock()), match.winnerId(), match.turnId());
+                gson.toJson(match.clock()), match.winnerId(), match.turnId(), match.openedAt().toString());
     }
 
     @Override
@@ -88,7 +89,7 @@ public class SqliteMatchStore implements MatchStore {
     private Match matchFrom(ResultSet row) throws SQLException {
         return new Match(row.getString("id"), row.getString("white_id"), row.getString("black_id"), row.getString("game_id"),
                 ClockMode.valueOf(row.getString("clock_mode")), gson.fromJson(row.getString("clock"), ClockState.class),
-                row.getString("winner_id"), row.getString("turn_id"));
+                row.getString("winner_id"), row.getString("turn_id"), Instant.parse(row.getString("opened_at")));
     }
 
     private Connection connect() throws SQLException {
