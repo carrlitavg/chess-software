@@ -17,6 +17,6 @@ public class CreatePlayerEndPoint implements Handler {
     }
 
     private String nameOf(Context context) {
-        return context.queryParam("name");
+        return context.queryParamAsClass("name", String.class).get();
     }
 }
