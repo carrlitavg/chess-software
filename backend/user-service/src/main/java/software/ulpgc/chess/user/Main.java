@@ -9,7 +9,7 @@ import software.ulpgc.chess.user.architecture.usecases.RegisterUserUseCase;
 import software.ulpgc.chess.user.architecture.usecases.UnregisterUserUseCase;
 import software.ulpgc.chess.user.architecture.usecases.UpdateProfileUseCase;
 import software.ulpgc.chess.user.architecture.usecases.ViewUserUseCase;
-import software.ulpgc.chess.user.infrastructure.adapters.FileUserStore;
+import software.ulpgc.chess.user.infrastructure.adapters.SqliteUserStore;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpPlayerClient;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpSessionClient;
 import software.ulpgc.chess.user.infrastructure.adapters.Pbkdf2PasswordHasher;
@@ -34,7 +34,7 @@ public class Main {
     }
 
     private static UserStore store() {
-        return new FileUserStore(Path.of("users"));
+        return new SqliteUserStore(Path.of("user.db"));
     }
 
     private static PlayerClient playerClient(String address) {
