@@ -2,7 +2,9 @@ package software.ulpgc.chess.user.infrastructure.adapters;
 
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
+import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.validation.ValidationException;
 
 public class Webservice {
     private final String host;
@@ -28,10 +30,15 @@ public class Webservice {
     }
 
     private void init(JavalinConfig config) {
+        config.routes.exception(ValidationException.class, this::badRequest);
         config.routes.post("/users", registerUser);
         config.routes.get("/users/{id}", viewUser);
         config.routes.delete("/users/{id}", unregisterUser);
         config.routes.put("/users/{id}/password", changePassword);
         config.routes.put("/users/{id}", updateProfile);
+    }
+
+    private void badRequest(ValidationException exception, Context context) {
+        context.status(400).result("Missing or invalid data");
     }
 }
