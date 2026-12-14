@@ -27,19 +27,19 @@ public class RegisterUserEndPoint implements Handler {
     }
 
     private String usernameOf(Context context) {
-        return context.formParam("username");
+        return context.formParamAsClass("username", String.class).get();
     }
 
     private String nameOf(Context context) {
-        return context.formParam("name");
+        return context.formParamAsClass("name", String.class).get();
     }
 
     private Gender genderOf(Context context) {
-        return Gender.valueOf(context.formParam("gender"));
+        return Gender.valueOf(context.formParamAsClass("gender", String.class).get());
     }
 
     private int ageOf(Context context) {
-        return Integer.parseInt(context.formParam("age"));
+        return context.formParamAsClass("age", Integer.class).get();
     }
 
     private String photoOf(Context context) {
@@ -47,6 +47,6 @@ public class RegisterUserEndPoint implements Handler {
     }
 
     private String passwordOf(Context context) {
-        return context.formParam("password");
+        return context.formParamAsClass("password", String.class).get();
     }
 }

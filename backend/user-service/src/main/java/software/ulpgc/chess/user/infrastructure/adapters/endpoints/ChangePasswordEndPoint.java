@@ -31,10 +31,10 @@ public class ChangePasswordEndPoint implements Handler {
     }
 
     private String oldPasswordOf(Context context) {
-        return context.formParam("oldPassword");
+        return context.formParamAsClass("oldPassword", String.class).get();
     }
 
     private String newPasswordOf(Context context) {
-        return context.formParam("newPassword");
+        return context.formParamAsClass("newPassword", String.class).get();
     }
 }
