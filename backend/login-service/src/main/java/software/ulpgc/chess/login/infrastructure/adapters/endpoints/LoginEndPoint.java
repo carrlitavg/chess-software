@@ -23,10 +23,10 @@ public class LoginEndPoint implements Handler {
     }
 
     private String usernameOf(Context context) {
-        return context.formParam("username");
+        return context.formParamAsClass("username", String.class).get();
     }
 
     private String passwordOf(Context context) {
-        return context.formParam("password");
+        return context.formParamAsClass("password", String.class).get();
     }
 }
