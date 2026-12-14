@@ -2,7 +2,9 @@ package software.ulpgc.chess.game.infrastructure.adapters;
 
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
+import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.validation.ValidationException;
 
 public class Webservice {
     private final String host;
@@ -28,11 +30,16 @@ public class Webservice {
     }
 
     private void init(JavalinConfig config) {
+        config.routes.exception(ValidationException.class, this::badRequest);
         config.routes.post("/v1/games", createGame);
         config.routes.get("/v1/games/{id}", viewGameV1);
         config.routes.post("/v1/games/{id}/moves", movePieceV1);
         config.routes.post("/v2/games", createGame);
         config.routes.get("/v2/games/{id}", viewGame);
         config.routes.post("/v2/games/{id}/moves", movePiece);
+    }
+
+    private void badRequest(ValidationException exception, Context context) {
+        context.status(400).result("Missing or invalid data");
     }
 }
