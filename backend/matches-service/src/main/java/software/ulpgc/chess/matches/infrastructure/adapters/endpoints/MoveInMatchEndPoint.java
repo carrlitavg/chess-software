@@ -37,14 +37,14 @@ public class MoveInMatchEndPoint implements Handler {
     }
 
     private String playerIdOf(Context context) {
-        return context.queryParam("playerId");
+        return context.queryParamAsClass("playerId", String.class).get();
     }
 
     private String fromOf(Context context) {
-        return context.queryParam("from");
+        return context.queryParamAsClass("from", String.class).get();
     }
 
     private String toOf(Context context) {
-        return context.queryParam("to");
+        return context.queryParamAsClass("to", String.class).get();
     }
 }

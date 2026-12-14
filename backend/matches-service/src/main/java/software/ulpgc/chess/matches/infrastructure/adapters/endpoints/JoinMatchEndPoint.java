@@ -31,6 +31,6 @@ public class JoinMatchEndPoint implements Handler {
     }
 
     private String blackIdOf(Context context) {
-        return context.queryParam("blackId");
+        return context.queryParamAsClass("blackId", String.class).get();
     }
 }

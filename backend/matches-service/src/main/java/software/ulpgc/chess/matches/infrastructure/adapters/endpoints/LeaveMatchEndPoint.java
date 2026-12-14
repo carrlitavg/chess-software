@@ -36,6 +36,6 @@ public class LeaveMatchEndPoint implements Handler {
     }
 
     private String playerIdOf(Context context) {
-        return context.queryParam("playerId");
+        return context.queryParamAsClass("playerId", String.class).get();
     }
 }

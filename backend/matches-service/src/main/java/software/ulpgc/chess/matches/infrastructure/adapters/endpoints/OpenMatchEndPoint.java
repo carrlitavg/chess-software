@@ -23,10 +23,10 @@ public class OpenMatchEndPoint implements Handler {
     }
 
     private String whiteIdOf(Context context) {
-        return context.queryParam("whiteId");
+        return context.queryParamAsClass("whiteId", String.class).get();
     }
 
     private ClockMode clockModeOf(Context context) {
-        return ClockMode.valueOf(context.queryParam("clockMode"));
+        return ClockMode.valueOf(context.queryParamAsClass("clockMode", String.class).get());
     }
 }
