@@ -3,7 +3,7 @@ package software.ulpgc.chess.player;
 import software.ulpgc.chess.player.architecture.ports.PlayerStore;
 import software.ulpgc.chess.player.architecture.usecases.CreatePlayerUseCase;
 import software.ulpgc.chess.player.architecture.usecases.ViewPlayerUseCase;
-import software.ulpgc.chess.player.infrastructure.adapters.FilePlayerStore;
+import software.ulpgc.chess.player.infrastructure.adapters.SqlitePlayerStore;
 import software.ulpgc.chess.player.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.player.infrastructure.adapters.endpoints.CreatePlayerEndPoint;
 import software.ulpgc.chess.player.infrastructure.adapters.endpoints.ViewPlayerEndPoint;
@@ -19,6 +19,6 @@ public class Main {
     }
 
     private static PlayerStore store() {
-        return new FilePlayerStore(Path.of("players"));
+        return new SqlitePlayerStore(Path.of("player.db"));
     }
 }
