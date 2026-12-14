@@ -16,6 +16,7 @@ bin/
 /matches/
 /users/
 /sessions/
+/*.db
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
