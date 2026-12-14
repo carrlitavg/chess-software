@@ -6,8 +6,8 @@ import software.ulpgc.chess.login.architecture.ports.SessionStore;
 import software.ulpgc.chess.login.architecture.usecases.LoginUseCase;
 import software.ulpgc.chess.login.architecture.usecases.LogoutUseCase;
 import software.ulpgc.chess.login.architecture.usecases.ViewSessionUseCase;
-import software.ulpgc.chess.login.infrastructure.adapters.FileCredentialsStore;
-import software.ulpgc.chess.login.infrastructure.adapters.FileSessionStore;
+import software.ulpgc.chess.login.infrastructure.adapters.SqliteCredentialsStore;
+import software.ulpgc.chess.login.infrastructure.adapters.SqliteSessionStore;
 import software.ulpgc.chess.login.infrastructure.adapters.Pbkdf2PasswordHasher;
 import software.ulpgc.chess.login.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LoginEndPoint;
@@ -26,11 +26,11 @@ public class Main {
     }
 
     private static CredentialsStore credentialsStore() {
-        return new FileCredentialsStore(Path.of("users"));
+        return new SqliteCredentialsStore(Path.of("user.db"));
     }
 
     private static SessionStore sessionStore() {
-        return new FileSessionStore(Path.of("sessions"));
+        return new SqliteSessionStore(Path.of("login.db"));
     }
 
     private static PasswordHasher hasher() {
