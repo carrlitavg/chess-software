@@ -5,7 +5,7 @@ import software.ulpgc.chess.game.architecture.ports.GameStore;
 import software.ulpgc.chess.game.architecture.usecases.CreateGameUseCase;
 import software.ulpgc.chess.game.architecture.usecases.MovePieceUseCase;
 import software.ulpgc.chess.game.architecture.usecases.ViewGameUseCase;
-import software.ulpgc.chess.game.infrastructure.adapters.FileGameStore;
+import software.ulpgc.chess.game.infrastructure.adapters.SqliteGameStore;
 import software.ulpgc.chess.game.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.CreateGameEndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.MovePieceEndPoint;
@@ -28,7 +28,7 @@ public class Main {
     }
 
     private static GameStore store() {
-        return new FileGameStore(Path.of("games"));
+        return new SqliteGameStore(Path.of("game.db"));
     }
 
     private static Arbiter arbiter() {
