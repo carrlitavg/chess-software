@@ -38,6 +38,6 @@ public class MovePieceV1EndPoint implements Handler {
     }
 
     private Move moveOf(Context context) {
-        return new Move(at(context.queryParam("from")), at(context.queryParam("to")));
+        return new Move(at(context.queryParamAsClass("from", String.class).get()), at(context.queryParamAsClass("to", String.class).get()));
     }
 }
