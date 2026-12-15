@@ -32,10 +32,6 @@ public class ClockOperator {
         return nextTurn(state, left.plus(mode.increment()), now);
     }
 
-    public boolean isTimeOut(ClockState state) {
-        return isOver(timeLeft(state, timeReader.now()));
-    }
-
     private Duration timeLeft(ClockState state, Instant now) {
         return state.remaining().minus(Duration.between(state.turnStart(), now));
     }
