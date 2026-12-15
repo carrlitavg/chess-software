@@ -1,23 +1,20 @@
 package software.ulpgc.chess.user.architecture.usecases;
 
-import software.ulpgc.chess.user.architecture.domain.WrongPasswordException;
 import software.ulpgc.chess.user.architecture.model.User;
-import software.ulpgc.chess.user.architecture.ports.PasswordHasher;
+import software.ulpgc.chess.user.architecture.ports.CredentialsClient;
 import software.ulpgc.chess.user.architecture.ports.UserStore;
 
 public class UnregisterUserUseCase {
     private final UserStore store;
-    private final PasswordHasher hasher;
+    private final CredentialsClient credentialsClient;
 
-    public UnregisterUserUseCase(UserStore store, PasswordHasher hasher) {
+    public UnregisterUserUseCase(UserStore store, CredentialsClient credentialsClient) {
         this.store = store;
-        this.hasher = hasher;
+        this.credentialsClient = credentialsClient;
     }
 
     public void execute(String id, String password) {
-        if (!hasher.matches(password, userOf(id).password())) {
-            throw new WrongPasswordException("Wrong password for user: " + id);
-        }
+        credentialsClient.delete(userOf(id).id(), password);
         store.delete(id);
     }
 

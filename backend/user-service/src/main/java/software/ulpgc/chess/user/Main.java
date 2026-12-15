@@ -1,20 +1,18 @@
 package software.ulpgc.chess.user;
 
-import software.ulpgc.chess.user.architecture.ports.PasswordHasher;
+import software.ulpgc.chess.user.architecture.ports.CredentialsClient;
 import software.ulpgc.chess.user.architecture.ports.PlayerClient;
 import software.ulpgc.chess.user.architecture.ports.SessionClient;
 import software.ulpgc.chess.user.architecture.ports.UserStore;
-import software.ulpgc.chess.user.architecture.usecases.ChangePasswordUseCase;
 import software.ulpgc.chess.user.architecture.usecases.RegisterUserUseCase;
 import software.ulpgc.chess.user.architecture.usecases.UnregisterUserUseCase;
 import software.ulpgc.chess.user.architecture.usecases.UpdateProfileUseCase;
 import software.ulpgc.chess.user.architecture.usecases.ViewUserUseCase;
 import software.ulpgc.chess.user.infrastructure.adapters.SqliteUserStore;
+import software.ulpgc.chess.user.infrastructure.adapters.HttpCredentialsClient;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpPlayerClient;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpSessionClient;
-import software.ulpgc.chess.user.infrastructure.adapters.Pbkdf2PasswordHasher;
 import software.ulpgc.chess.user.infrastructure.adapters.Webservice;
-import software.ulpgc.chess.user.infrastructure.adapters.endpoints.ChangePasswordEndPoint;
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.RegisterUserEndPoint;
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.UnregisterUserEndPoint;
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.UpdateProfileEndPoint;
@@ -25,10 +23,9 @@ import java.nio.file.Path;
 public class Main {
     static void main(String[] args) {
         new Webservice(args[0], Integer.parseInt(args[1]),
-                new RegisterUserEndPoint(new RegisterUserUseCase(store(), playerClient(args[2]), hasher())),
+                new RegisterUserEndPoint(new RegisterUserUseCase(store(), playerClient(args[2]), credentialsClient(args[3]))),
                 new ViewUserEndPoint(new ViewUserUseCase(store())),
-                new UnregisterUserEndPoint(new UnregisterUserUseCase(store(), hasher())),
-                new ChangePasswordEndPoint(new ChangePasswordUseCase(store(), hasher())),
+                new UnregisterUserEndPoint(new UnregisterUserUseCase(store(), credentialsClient(args[3]))),
                 new UpdateProfileEndPoint(new UpdateProfileUseCase(store(), sessionClient(args[3])))
         ).start();
     }
@@ -41,8 +38,8 @@ public class Main {
         return new HttpPlayerClient(address);
     }
 
-    private static PasswordHasher hasher() {
-        return new Pbkdf2PasswordHasher();
+    private static CredentialsClient credentialsClient(String address) {
+        return new HttpCredentialsClient(address);
     }
 
     private static SessionClient sessionClient(String address) {

@@ -3,7 +3,7 @@ package software.ulpgc.chess.user.architecture.usecases;
 import software.ulpgc.chess.user.architecture.domain.UsernameTakenException;
 import software.ulpgc.chess.user.architecture.model.Gender;
 import software.ulpgc.chess.user.architecture.model.User;
-import software.ulpgc.chess.user.architecture.ports.PasswordHasher;
+import software.ulpgc.chess.user.architecture.ports.CredentialsClient;
 import software.ulpgc.chess.user.architecture.ports.PlayerClient;
 import software.ulpgc.chess.user.architecture.ports.UserStore;
 
@@ -12,19 +12,20 @@ import java.util.UUID;
 public class RegisterUserUseCase {
     private final UserStore store;
     private final PlayerClient playerClient;
-    private final PasswordHasher hasher;
+    private final CredentialsClient credentialsClient;
 
-    public RegisterUserUseCase(UserStore store, PlayerClient playerClient, PasswordHasher hasher) {
+    public RegisterUserUseCase(UserStore store, PlayerClient playerClient, CredentialsClient credentialsClient) {
         this.store = store;
         this.playerClient = playerClient;
-        this.hasher = hasher;
+        this.credentialsClient = credentialsClient;
     }
 
     public String execute(String username, String name, Gender gender, int age, String photo, String password) {
         if (isTaken(username)) {
             throw new UsernameTakenException("Username already taken: " + username);
         }
-        User user = new User(UUID.randomUUID().toString(), username, name, gender, age, photo, hasher.hash(password), playerClient.create(username));
+        User user = new User(UUID.randomUUID().toString(), username, name, gender, age, photo, playerClient.create(username));
+        credentialsClient.register(user.id(), username, password);
         store.save(user);
         return user.id();
     }
