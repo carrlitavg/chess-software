@@ -3,15 +3,21 @@ package software.ulpgc.chess.login;
 import software.ulpgc.chess.login.architecture.ports.CredentialsStore;
 import software.ulpgc.chess.login.architecture.ports.PasswordHasher;
 import software.ulpgc.chess.login.architecture.ports.SessionStore;
+import software.ulpgc.chess.login.architecture.usecases.ChangePasswordUseCase;
+import software.ulpgc.chess.login.architecture.usecases.DeleteCredentialsUseCase;
 import software.ulpgc.chess.login.architecture.usecases.LoginUseCase;
 import software.ulpgc.chess.login.architecture.usecases.LogoutUseCase;
+import software.ulpgc.chess.login.architecture.usecases.RegisterCredentialsUseCase;
 import software.ulpgc.chess.login.architecture.usecases.ViewSessionUseCase;
 import software.ulpgc.chess.login.infrastructure.adapters.SqliteCredentialsStore;
 import software.ulpgc.chess.login.infrastructure.adapters.SqliteSessionStore;
 import software.ulpgc.chess.login.infrastructure.adapters.Pbkdf2PasswordHasher;
 import software.ulpgc.chess.login.infrastructure.adapters.Webservice;
+import software.ulpgc.chess.login.infrastructure.adapters.endpoints.ChangePasswordEndPoint;
+import software.ulpgc.chess.login.infrastructure.adapters.endpoints.DeleteCredentialsEndPoint;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LoginEndPoint;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LogoutEndPoint;
+import software.ulpgc.chess.login.infrastructure.adapters.endpoints.RegisterCredentialsEndPoint;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.ViewSessionEndPoint;
 
 import java.nio.file.Path;
@@ -21,12 +27,15 @@ public class Main {
         new Webservice(args[0], Integer.parseInt(args[1]),
                 new LoginEndPoint(new LoginUseCase(credentialsStore(), sessionStore(), hasher())),
                 new LogoutEndPoint(new LogoutUseCase(sessionStore())),
-                new ViewSessionEndPoint(new ViewSessionUseCase(sessionStore(), credentialsStore()))
+                new ViewSessionEndPoint(new ViewSessionUseCase(sessionStore(), credentialsStore())),
+                new RegisterCredentialsEndPoint(new RegisterCredentialsUseCase(credentialsStore(), hasher())),
+                new ChangePasswordEndPoint(new ChangePasswordUseCase(credentialsStore(), hasher())),
+                new DeleteCredentialsEndPoint(new DeleteCredentialsUseCase(credentialsStore(), hasher()))
         ).start();
     }
 
     private static CredentialsStore credentialsStore() {
-        return new SqliteCredentialsStore(Path.of("user.db"));
+        return new SqliteCredentialsStore(Path.of("login.db"));
     }
 
     private static SessionStore sessionStore() {
