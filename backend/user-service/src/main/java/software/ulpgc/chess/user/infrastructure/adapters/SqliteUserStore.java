@@ -12,9 +12,9 @@ import java.util.List;
 
 public class SqliteUserStore implements UserStore {
     private static final String CREATE = "CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, username TEXT NOT NULL, name TEXT, " +
-            "gender TEXT, age INTEGER, photo TEXT, password TEXT NOT NULL, player_id TEXT NOT NULL)";
-    private static final String SAVE = "INSERT OR REPLACE INTO users (id, username, name, gender, age, photo, password, player_id) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            "gender TEXT, age INTEGER, photo TEXT, player_id TEXT NOT NULL)";
+    private static final String SAVE = "INSERT OR REPLACE INTO users (id, username, name, gender, age, photo, player_id) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?)";
     private static final String LOAD = "SELECT * FROM users WHERE id = ?";
     private static final String LOAD_ALL = "SELECT * FROM users";
     private static final String DELETE = "DELETE FROM users WHERE id = ?";
@@ -28,7 +28,7 @@ public class SqliteUserStore implements UserStore {
     @Override
     public void save(User user) {
         update(SAVE, user.id(), user.username(), user.name(), user.gender().name(), user.age(), user.photo(),
-                user.password(), user.playerId());
+                user.playerId());
     }
 
     @Override
@@ -85,7 +85,7 @@ public class SqliteUserStore implements UserStore {
     private User userFrom(ResultSet row) throws SQLException {
         return new User(row.getString("id"), row.getString("username"), row.getString("name"),
                 Gender.valueOf(row.getString("gender")), row.getInt("age"), row.getString("photo"),
-                row.getString("password"), row.getString("player_id"));
+                row.getString("player_id"));
     }
 
     private Connection connect() throws SQLException {

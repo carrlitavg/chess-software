@@ -61,6 +61,6 @@ public class SqliteUserStoreTest {
     }
 
     private User userWithUsername(String username) {
-        return new User("user1", username, "Carla", Gender.FEMALE, 20, "https://photo.png", "1234", "player1");
+        return new User("user1", username, "Carla", Gender.FEMALE, 20, "https://photo.png", "player1");
     }
 }
