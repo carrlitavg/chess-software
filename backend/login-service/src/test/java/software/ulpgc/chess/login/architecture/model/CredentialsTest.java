@@ -16,4 +16,9 @@ public class CredentialsTest {
     void a_different_username_should_not_match() {
         assertFalse(credentials.hasUsername("carla"));
     }
+
+    @Test
+    void with_password_should_change_only_the_password() {
+        assertEquals(new Credentials("user1", "Carlita", "Secret2"), credentials.withPassword("Secret2"));
+    }
 }
