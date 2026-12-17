@@ -23,14 +23,14 @@ public class RegisterCredentialsEndPoint implements Handler {
     }
 
     private String userIdOf(Context context) {
-        return context.formParamAsClass("userId", String.class).check(text -> !text.isBlank(), "Empty value").get();
+        return context.formParamAsClass("userId", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get();
     }
 
     private String usernameOf(Context context) {
-        return context.formParamAsClass("username", String.class).check(text -> !text.isBlank(), "Empty value").get();
+        return context.formParamAsClass("username", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get();
     }
 
     private String passwordOf(Context context) {
-        return context.formParamAsClass("password", String.class).check(text -> !text.isBlank(), "Empty value").get();
+        return context.formParamAsClass("password", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get();
     }
 }
