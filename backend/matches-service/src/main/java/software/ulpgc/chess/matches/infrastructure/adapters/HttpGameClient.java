@@ -33,6 +33,11 @@ public class HttpGameClient implements GameClient {
         return statusOf(response.body());
     }
 
+    @Override
+    public boolean hasMatingMaterial(String gameId, String color) {
+        return Boolean.parseBoolean(send(materialRequest(gameId, color)).body());
+    }
+
     private String statusOf(String report) {
         return JsonParser.parseString(report).getAsJsonObject().get("status").getAsString();
     }
@@ -56,6 +61,12 @@ public class HttpGameClient implements GameClient {
     private HttpRequest moveRequest(String gameId, String from, String to) {
         return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/moves?from=" + from + "&to=" + to))
                 .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+    }
+
+    private HttpRequest materialRequest(String gameId, String color) {
+        return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/mating-material?color=" + color))
+                .GET()
                 .build();
     }
 }

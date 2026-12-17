@@ -4,13 +4,19 @@ import software.ulpgc.chess.matches.architecture.ports.GameClient;
 
 public class FakeGameClient implements GameClient {
     private final String status;
+    private final boolean matingMaterial;
 
     public FakeGameClient() {
         this("Playing");
     }
 
     public FakeGameClient(String status) {
+        this(status, true);
+    }
+
+    public FakeGameClient(String status, boolean matingMaterial) {
         this.status = status;
+        this.matingMaterial = matingMaterial;
     }
 
     @Override
@@ -21,5 +27,10 @@ public class FakeGameClient implements GameClient {
     @Override
     public String move(String gameId, String from, String to) {
         return status;
+    }
+
+    @Override
+    public boolean hasMatingMaterial(String gameId, String color) {
+        return matingMaterial;
     }
 }
