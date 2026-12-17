@@ -2,6 +2,7 @@ package software.ulpgc.chess.matches.infrastructure.adapters.endpoints;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import software.ulpgc.chess.matches.architecture.domain.InvalidSessionException;
 import software.ulpgc.chess.matches.architecture.domain.AlreadyInMatchException;
 import software.ulpgc.chess.matches.architecture.domain.MatchFullException;
 import software.ulpgc.chess.matches.architecture.domain.MatchNotFoundException;
@@ -17,7 +18,10 @@ public class JoinMatchEndPoint implements Handler {
     @Override
     public void handle(Context context) {
         try {
-            context.result(useCase.execute(idOf(context), blackIdOf(context)));
+            context.result(useCase.execute(idOf(context), sessionOf(context)));
+        } catch (InvalidSessionException e) {
+            context.status(401);
+            context.result(e.getMessage());
         } catch (MatchNotFoundException e) {
             context.status(404);
             context.result(e.getMessage());
@@ -31,7 +35,7 @@ public class JoinMatchEndPoint implements Handler {
         return context.pathParam("id");
     }
 
-    private String blackIdOf(Context context) {
-        return context.queryParamAsClass("blackId", String.class).get();
+    private String sessionOf(Context context) {
+        return context.queryParamAsClass("session", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get();
     }
 }
