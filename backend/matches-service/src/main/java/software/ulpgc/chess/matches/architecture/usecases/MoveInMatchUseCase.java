@@ -25,12 +25,12 @@ public class MoveInMatchUseCase {
         this.timeReader = timeReader;
     }
 
-    public void execute(String matchId, String sessionId, String from, String to) {
+    public void execute(String matchId, String sessionId, String from, String to, String promotion) {
         String playerId = sessionClient.playerIdOf(sessionId);
         Match match = store.load(matchId);
         check(match, playerId);
         ClockState clock = press(match);
-        String status = gameClient.move(match.gameId(), from, to);
+        String status = gameClient.move(match.gameId(), from, to, promotion);
         store.save(afterMove(match.nextTurn(clock), playerId, status));
     }
 
