@@ -31,6 +31,6 @@ public class UnregisterUserEndPoint implements Handler {
     }
 
     private String passwordOf(Context context) {
-        return context.formParamAsClass("password", String.class).get();
+        return context.formParamAsClass("password", String.class).check(text -> !text.isBlank(), "Empty value").get();
     }
 }
