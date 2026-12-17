@@ -2,6 +2,7 @@ package software.ulpgc.chess.login.infrastructure.adapters.endpoints;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import software.ulpgc.chess.login.architecture.domain.CredentialsTakenException;
 import software.ulpgc.chess.login.architecture.usecases.RegisterCredentialsUseCase;
 
 public class RegisterCredentialsEndPoint implements Handler {
@@ -13,7 +14,12 @@ public class RegisterCredentialsEndPoint implements Handler {
 
     @Override
     public void handle(Context context) {
-        useCase.execute(userIdOf(context), usernameOf(context), passwordOf(context));
+        try {
+            useCase.execute(userIdOf(context), usernameOf(context), passwordOf(context));
+        } catch (CredentialsTakenException e) {
+            context.status(409);
+            context.result(e.getMessage());
+        }
     }
 
     private String userIdOf(Context context) {
