@@ -8,7 +8,7 @@ import software.ulpgc.chess.user.architecture.usecases.RegisterUserUseCase;
 import software.ulpgc.chess.user.architecture.usecases.UnregisterUserUseCase;
 import software.ulpgc.chess.user.architecture.usecases.UpdateProfileUseCase;
 import software.ulpgc.chess.user.architecture.usecases.ViewUserUseCase;
-import software.ulpgc.chess.user.infrastructure.adapters.SqliteUserStore;
+import software.ulpgc.chess.user.infrastructure.adapters.PostgresUserStore;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpCredentialsClient;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpPlayerClient;
 import software.ulpgc.chess.user.infrastructure.adapters.HttpSessionClient;
@@ -17,8 +17,6 @@ import software.ulpgc.chess.user.infrastructure.adapters.endpoints.RegisterUserE
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.UnregisterUserEndPoint;
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.UpdateProfileEndPoint;
 import software.ulpgc.chess.user.infrastructure.adapters.endpoints.ViewUserEndPoint;
-
-import java.nio.file.Path;
 
 public class Main {
     static void main(String[] args) {
@@ -31,7 +29,7 @@ public class Main {
     }
 
     private static UserStore store() {
-        return new SqliteUserStore(Path.of("user.db"));
+        return new PostgresUserStore(System.getenv("DATABASE_URL"));
     }
 
     private static PlayerClient playerClient(String address) {

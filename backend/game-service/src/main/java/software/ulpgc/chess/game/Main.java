@@ -5,7 +5,7 @@ import software.ulpgc.chess.game.architecture.ports.GameStore;
 import software.ulpgc.chess.game.architecture.usecases.CreateGameUseCase;
 import software.ulpgc.chess.game.architecture.usecases.MovePieceUseCase;
 import software.ulpgc.chess.game.architecture.usecases.ViewGameUseCase;
-import software.ulpgc.chess.game.infrastructure.adapters.SqliteGameStore;
+import software.ulpgc.chess.game.infrastructure.adapters.PostgresGameStore;
 import software.ulpgc.chess.game.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.CreateGameEndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.MovePieceEndPoint;
@@ -13,7 +13,6 @@ import software.ulpgc.chess.game.infrastructure.adapters.endpoints.MovePieceV1En
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.ViewGameEndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.ViewGameV1EndPoint;
 
-import java.nio.file.Path;
 import java.util.List;
 
 public class Main {
@@ -28,7 +27,7 @@ public class Main {
     }
 
     private static GameStore store() {
-        return new SqliteGameStore(Path.of("game.db"));
+        return new PostgresGameStore(System.getenv("DATABASE_URL"));
     }
 
     private static Arbiter arbiter() {

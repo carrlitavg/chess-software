@@ -5,12 +5,10 @@ import software.ulpgc.chess.clock.infrastructure.adapters.SystemTimeReader;
 import software.ulpgc.chess.matches.architecture.ports.GameClient;
 import software.ulpgc.chess.matches.architecture.ports.MatchStore;
 import software.ulpgc.chess.matches.architecture.usecases.*;
-import software.ulpgc.chess.matches.infrastructure.adapters.SqliteMatchStore;
+import software.ulpgc.chess.matches.infrastructure.adapters.PostgresMatchStore;
 import software.ulpgc.chess.matches.infrastructure.adapters.HttpGameClient;
 import software.ulpgc.chess.matches.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.matches.infrastructure.adapters.endpoints.*;
-
-import java.nio.file.Path;
 
 public class Main {
     static void main(String[] args) {
@@ -27,7 +25,7 @@ public class Main {
     }
 
     private static MatchStore store() {
-        return new SqliteMatchStore(Path.of("matches.db"));
+        return new PostgresMatchStore(System.getenv("DATABASE_URL"));
     }
 
     private static GameClient gameClient(String address) {

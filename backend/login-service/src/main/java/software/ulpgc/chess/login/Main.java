@@ -9,8 +9,8 @@ import software.ulpgc.chess.login.architecture.usecases.LoginUseCase;
 import software.ulpgc.chess.login.architecture.usecases.LogoutUseCase;
 import software.ulpgc.chess.login.architecture.usecases.RegisterCredentialsUseCase;
 import software.ulpgc.chess.login.architecture.usecases.ViewSessionUseCase;
-import software.ulpgc.chess.login.infrastructure.adapters.SqliteCredentialsStore;
-import software.ulpgc.chess.login.infrastructure.adapters.SqliteSessionStore;
+import software.ulpgc.chess.login.infrastructure.adapters.PostgresCredentialsStore;
+import software.ulpgc.chess.login.infrastructure.adapters.PostgresSessionStore;
 import software.ulpgc.chess.login.infrastructure.adapters.Pbkdf2PasswordHasher;
 import software.ulpgc.chess.login.infrastructure.adapters.Webservice;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.ChangePasswordEndPoint;
@@ -19,8 +19,6 @@ import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LoginEndPoin
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.LogoutEndPoint;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.RegisterCredentialsEndPoint;
 import software.ulpgc.chess.login.infrastructure.adapters.endpoints.ViewSessionEndPoint;
-
-import java.nio.file.Path;
 
 public class Main {
     static void main(String[] args) {
@@ -35,11 +33,11 @@ public class Main {
     }
 
     private static CredentialsStore credentialsStore() {
-        return new SqliteCredentialsStore(Path.of("login.db"));
+        return new PostgresCredentialsStore(System.getenv("DATABASE_URL"));
     }
 
     private static SessionStore sessionStore() {
-        return new SqliteSessionStore(Path.of("login.db"));
+        return new PostgresSessionStore(System.getenv("DATABASE_URL"));
     }
 
     private static PasswordHasher hasher() {
