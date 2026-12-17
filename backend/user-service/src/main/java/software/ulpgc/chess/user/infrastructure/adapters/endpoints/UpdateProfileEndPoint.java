@@ -35,19 +35,19 @@ public class UpdateProfileEndPoint implements Handler {
     }
 
     private String sessionOf(Context context) {
-        return context.formParamAsClass("session", String.class).check(text -> !text.isBlank(), "Empty value").get();
+        return context.formParamAsClass("session", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get();
     }
 
     private String nameOf(Context context) {
-        return context.formParamAsClass("name", String.class).check(text -> !text.isBlank(), "Empty value").get();
+        return context.formParamAsClass("name", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get();
     }
 
     private Gender genderOf(Context context) {
-        return Gender.valueOf(context.formParamAsClass("gender", String.class).check(text -> !text.isBlank(), "Empty value").get());
+        return Gender.valueOf(context.formParamAsClass("gender", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get());
     }
 
     private int ageOf(Context context) {
-        return context.formParamAsClass("age", Integer.class).check(age -> age >= 0, "Negative age").get();
+        return context.formParamAsClass("age", Integer.class).check(age -> age != null && age >= 0, "Negative age").get();
     }
 
     private String photoOf(Context context) {
