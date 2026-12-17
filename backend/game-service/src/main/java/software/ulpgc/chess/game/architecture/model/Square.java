@@ -2,7 +2,9 @@ package software.ulpgc.chess.game.architecture.model;
 
 public record Square(File file, Rank rank) {
     public static Square at(String square) {
-        if (!isValid(square)) throw new ParseException("Invalid square: " + square);
+        if (!isValid(square)) {
+            throw new ParseException("Invalid square: " + square);
+        }
         return new Square(fileOf(square.charAt(0)), rankOf(square.charAt(1)));
     }
 
