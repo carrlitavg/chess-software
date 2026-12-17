@@ -1,26 +1,19 @@
 package software.ulpgc.chess.matches.architecture.usecases;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import software.ulpgc.chess.clock.architecture.model.ClockMode;
 import software.ulpgc.chess.clock.architecture.model.ClockSide;
 import software.ulpgc.chess.clock.architecture.model.ClockState;
 import software.ulpgc.chess.matches.architecture.domain.MatchFullException;
 import software.ulpgc.chess.matches.architecture.domain.MatchNotFoundException;
 import software.ulpgc.chess.matches.architecture.model.Match;
-import software.ulpgc.chess.matches.infrastructure.adapters.SqliteMatchStore;
-
-import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class JoinMatchUseCaseTest {
-    @TempDir
-    Path folder;
-
     @Test
     void joining_should_save_the_black_player_and_the_new_game() {
-        SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
+        FakeMatchStore store = new FakeMatchStore();
         String matchId = new OpenMatchUseCase(store, new FakeTimeReader()).execute("white", ClockMode.Blitz);
         String gameId = new JoinMatchUseCase(store, new FakeGameClient(), new FakeTimeReader()).execute(matchId, "black");
         Match match = store.load(matchId);
@@ -32,7 +25,7 @@ public class JoinMatchUseCaseTest {
 
     @Test
     void joining_should_start_the_clock_with_white_turn() {
-        SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
+        FakeMatchStore store = new FakeMatchStore();
         String matchId = new OpenMatchUseCase(store, new FakeTimeReader()).execute("white", ClockMode.Blitz);
         new JoinMatchUseCase(store, new FakeGameClient(), new FakeTimeReader()).execute(matchId, "black");
         ClockState clock = store.load(matchId).clock();
@@ -42,7 +35,7 @@ public class JoinMatchUseCaseTest {
 
     @Test
     void joining_a_full_match_should_fail() {
-        SqliteMatchStore store = new SqliteMatchStore(folder.resolve("test.db"));
+        FakeMatchStore store = new FakeMatchStore();
         String matchId = new OpenMatchUseCase(store, new FakeTimeReader()).execute("white", ClockMode.Blitz);
         JoinMatchUseCase useCase = new JoinMatchUseCase(store, new FakeGameClient(), new FakeTimeReader());
         useCase.execute(matchId, "black");
@@ -51,7 +44,7 @@ public class JoinMatchUseCaseTest {
 
     @Test
     void joining_a_match_that_does_not_exist_should_fail() {
-        JoinMatchUseCase useCase = new JoinMatchUseCase(new SqliteMatchStore(folder.resolve("test.db")), new FakeGameClient(), new FakeTimeReader());
+        JoinMatchUseCase useCase = new JoinMatchUseCase(new FakeMatchStore(), new FakeGameClient(), new FakeTimeReader());
         assertThrows(MatchNotFoundException.class, () -> useCase.execute("missing", "black"));
     }
 }
