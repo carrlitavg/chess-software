@@ -2,6 +2,7 @@ package software.ulpgc.chess.matches.infrastructure.adapters.endpoints;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import software.ulpgc.chess.matches.architecture.domain.AlreadyInMatchException;
 import software.ulpgc.chess.matches.architecture.domain.MatchFullException;
 import software.ulpgc.chess.matches.architecture.domain.MatchNotFoundException;
 import software.ulpgc.chess.matches.architecture.usecases.JoinMatchUseCase;
@@ -20,7 +21,7 @@ public class JoinMatchEndPoint implements Handler {
         } catch (MatchNotFoundException e) {
             context.status(404);
             context.result(e.getMessage());
-        } catch (MatchFullException e) {
+        } catch (MatchFullException | AlreadyInMatchException e) {
             context.status(409);
             context.result(e.getMessage());
         }
