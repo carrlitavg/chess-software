@@ -125,10 +125,6 @@ public record Board(Map<Square, Piece> pieces) {
         );
     }
 
-    Piece pieceAt(File file, Rank rank) {
-        return pieceAt(new Square(file, rank));
-    }
-
     Piece pieceAt(String square) {
         return pieceAt(at(square));
     }
