@@ -40,7 +40,7 @@ services:
     build:
       context: .
       dockerfile: backend/matches-service/Dockerfile
-    command: ["0.0.0.0", "8083", "http://game-service:8081"]
+    command: ["0.0.0.0", "8083", "http://game-service:8081", "http://login-service:8085", "http://user-service:8084"]
     environment:
       DATABASE_URL: jdbc:postgresql://database:5432/matches?user=chess&password=chess
     ports:
