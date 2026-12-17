@@ -12,13 +12,14 @@ public class Webservice {
     private final Handler openMatch;
     private final Handler viewWaitingMatches;
     private final Handler viewMatch;
+    private final Handler viewMatchGame;
     private final Handler joinMatch;
     private final Handler moveInMatch;
     private final Handler leaveMatch;
     private final Handler cancelMatch;
     private final Handler viewPlayerHistory;
 
-    public Webservice(String host, int port, Handler openMatch, Handler viewWaitingMatches, Handler viewMatch,
+    public Webservice(String host, int port, Handler openMatch, Handler viewWaitingMatches, Handler viewMatch, Handler viewMatchGame,
                       Handler joinMatch, Handler moveInMatch, Handler leaveMatch, Handler cancelMatch,
                       Handler viewPlayerHistory) {
         this.host = host;
@@ -26,6 +27,7 @@ public class Webservice {
         this.openMatch = openMatch;
         this.viewWaitingMatches = viewWaitingMatches;
         this.viewMatch = viewMatch;
+        this.viewMatchGame = viewMatchGame;
         this.joinMatch = joinMatch;
         this.moveInMatch = moveInMatch;
         this.leaveMatch = leaveMatch;
@@ -42,6 +44,7 @@ public class Webservice {
         config.routes.post("/matches", openMatch);
         config.routes.get("/matches", viewWaitingMatches);
         config.routes.get("/matches/{id}", viewMatch);
+        config.routes.get("/matches/{id}/game", viewMatchGame);
         config.routes.post("/matches/{id}/join", joinMatch);
         config.routes.post("/matches/{id}/moves", moveInMatch);
         config.routes.post("/matches/{id}/leave", leaveMatch);
