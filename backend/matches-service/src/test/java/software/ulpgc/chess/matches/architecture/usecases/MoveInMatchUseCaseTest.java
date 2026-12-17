@@ -69,19 +69,19 @@ public class MoveInMatchUseCaseTest {
     @Test
     void after_checkmate_the_player_who_moved_wins() {
         FakeMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
-        new MoveInMatchUseCase(store, new FakeGameClient("Checkmate"), timeReader).execute("match1", "white", "d1", "h5");
+        new MoveInMatchUseCase(store, new FakeSessionClient(), new FakeGameClient("Checkmate"), timeReader).execute("match1", "white", "d1", "h5");
         assertEquals("white", store.load("match1").winnerId());
     }
 
     @Test
     void after_stalemate_the_match_is_a_draw() {
         FakeMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
-        new MoveInMatchUseCase(store, new FakeGameClient("Stalemate"), timeReader).execute("match1", "white", "d1", "h5");
+        new MoveInMatchUseCase(store, new FakeSessionClient(), new FakeGameClient("Stalemate"), timeReader).execute("match1", "white", "d1", "h5");
         assertEquals(Match.DRAW, store.load("match1").winnerId());
     }
 
     private MoveInMatchUseCase useCase(FakeMatchStore store) {
-        return new MoveInMatchUseCase(store, new FakeGameClient(), timeReader);
+        return new MoveInMatchUseCase(store, new FakeSessionClient(), new FakeGameClient(), timeReader);
     }
 
     private FakeMatchStore storeWith(Match match) {

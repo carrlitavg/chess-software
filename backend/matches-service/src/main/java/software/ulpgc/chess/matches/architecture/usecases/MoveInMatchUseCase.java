@@ -10,19 +10,23 @@ import software.ulpgc.chess.matches.architecture.domain.NotPlayerTurnException;
 import software.ulpgc.chess.matches.architecture.model.Match;
 import software.ulpgc.chess.matches.architecture.ports.GameClient;
 import software.ulpgc.chess.matches.architecture.ports.MatchStore;
+import software.ulpgc.chess.matches.architecture.ports.SessionClient;
 
 public class MoveInMatchUseCase {
     private final MatchStore store;
+    private final SessionClient sessionClient;
     private final GameClient gameClient;
     private final TimeReader timeReader;
 
-    public MoveInMatchUseCase(MatchStore store, GameClient gameClient, TimeReader timeReader) {
+    public MoveInMatchUseCase(MatchStore store, SessionClient sessionClient, GameClient gameClient, TimeReader timeReader) {
         this.store = store;
+        this.sessionClient = sessionClient;
         this.gameClient = gameClient;
         this.timeReader = timeReader;
     }
 
-    public void execute(String matchId, String playerId, String from, String to) {
+    public void execute(String matchId, String sessionId, String from, String to) {
+        String playerId = sessionClient.playerIdOf(sessionId);
         Match match = store.load(matchId);
         check(match, playerId);
         ClockState clock = press(match);
