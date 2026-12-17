@@ -14,8 +14,9 @@ public class Webservice {
     private final Handler movePieceV1;
     private final Handler viewGame;
     private final Handler movePiece;
+    private final Handler checkMatingMaterial;
 
-    public Webservice(String host, int port, Handler createGame, Handler viewGameV1, Handler movePieceV1, Handler viewGame, Handler movePiece) {
+    public Webservice(String host, int port, Handler createGame, Handler viewGameV1, Handler movePieceV1, Handler viewGame, Handler movePiece, Handler checkMatingMaterial) {
         this.host = host;
         this.port = port;
         this.createGame = createGame;
@@ -23,6 +24,7 @@ public class Webservice {
         this.movePieceV1 = movePieceV1;
         this.viewGame = viewGame;
         this.movePiece = movePiece;
+        this.checkMatingMaterial = checkMatingMaterial;
     }
 
     public void start() {
@@ -37,6 +39,7 @@ public class Webservice {
         config.routes.post("/v2/games", createGame);
         config.routes.get("/v2/games/{id}", viewGame);
         config.routes.post("/v2/games/{id}/moves", movePiece);
+        config.routes.get("/v2/games/{id}/mating-material", checkMatingMaterial);
     }
 
     private void badRequest(ValidationException exception, Context context) {
