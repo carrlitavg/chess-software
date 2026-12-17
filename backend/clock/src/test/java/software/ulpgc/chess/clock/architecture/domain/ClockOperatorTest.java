@@ -67,4 +67,18 @@ class ClockOperatorTest {
         timeReader.advance(ofMinutes(1));
         assertThrows(TimeOutException.class, () -> bullet.press(state));
     }
+
+    @Test
+    void flag_should_not_fall_while_there_is_time_left() {
+        ClockState state = blitz.start();
+        timeReader.advance(ofMinutes(2));
+        assertFalse(blitz.hasFlagFallen(state));
+    }
+
+    @Test
+    void flag_should_fall_when_the_time_is_spent() {
+        ClockState state = blitz.start();
+        timeReader.advance(ofMinutes(3));
+        assertTrue(blitz.hasFlagFallen(state));
+    }
 }
