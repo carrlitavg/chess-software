@@ -7,9 +7,11 @@ import software.ulpgc.chess.matches.architecture.ports.GameClient;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 
 public class HttpGameClient implements GameClient {
     private final String address;
@@ -70,7 +72,7 @@ public class HttpGameClient implements GameClient {
     }
 
     private HttpRequest moveRequest(String gameId, String from, String to) {
-        return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/moves?from=" + from + "&to=" + to))
+        return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/moves?from=" + encoded(from) + "&to=" + encoded(to)))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
     }
@@ -79,5 +81,9 @@ public class HttpGameClient implements GameClient {
         return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/mating-material?color=" + color))
                 .GET()
                 .build();
+    }
+
+    private String encoded(String text) {
+        return URLEncoder.encode(text, StandardCharsets.UTF_8);
     }
 }
