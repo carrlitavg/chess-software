@@ -17,6 +17,6 @@ public class CreatePlayerEndPoint implements Handler {
     }
 
     private String nameOf(Context context) {
-        return context.queryParamAsClass("name", String.class).check(text -> !text.isBlank(), "Empty value").get();
+        return context.queryParamAsClass("name", String.class).check(text -> text != null && !text.isBlank(), "Empty value").get();
     }
 }
