@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.clock.architecture.model.ClockMode;
 import software.ulpgc.chess.clock.architecture.model.ClockSide;
 import software.ulpgc.chess.clock.architecture.model.ClockState;
+import software.ulpgc.chess.matches.architecture.domain.AlreadyInMatchException;
 import software.ulpgc.chess.matches.architecture.domain.MatchFullException;
 import software.ulpgc.chess.matches.architecture.domain.MatchNotFoundException;
 import software.ulpgc.chess.matches.architecture.model.Match;
@@ -46,5 +47,13 @@ public class JoinMatchUseCaseTest {
     void joining_a_match_that_does_not_exist_should_fail() {
         JoinMatchUseCase useCase = new JoinMatchUseCase(new FakeMatchStore(), new FakeGameClient(), new FakeTimeReader());
         assertThrows(MatchNotFoundException.class, () -> useCase.execute("missing", "black"));
+    }
+
+    @Test
+    void a_player_cannot_join_their_own_match() {
+        FakeMatchStore store = new FakeMatchStore();
+        String matchId = new OpenMatchUseCase(store, new FakeTimeReader()).execute("white", ClockMode.Blitz);
+        assertThrows(AlreadyInMatchException.class, () -> new JoinMatchUseCase(store, new FakeGameClient(), new FakeTimeReader()).execute(matchId, "white"));
+        assertTrue(store.load(matchId).isWaiting());
     }
 }
