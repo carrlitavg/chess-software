@@ -32,8 +32,8 @@ public class HttpGameClient implements GameClient {
     }
 
     @Override
-    public String move(String gameId, String from, String to) {
-        HttpResponse<String> response = send(moveRequest(gameId, from, to));
+    public String move(String gameId, String from, String to, String promotion) {
+        HttpResponse<String> response = send(moveRequest(gameId, from, to, promotion));
         if (response.statusCode() == 400) {
             throw new InvalidMoveException("Invalid move: " + from + " " + to);
         }
@@ -71,8 +71,8 @@ public class HttpGameClient implements GameClient {
                 .build();
     }
 
-    private HttpRequest moveRequest(String gameId, String from, String to) {
-        return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/moves?from=" + encoded(from) + "&to=" + encoded(to)))
+    private HttpRequest moveRequest(String gameId, String from, String to, String promotion) {
+        return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId + "/moves?from=" + encoded(from) + "&to=" + encoded(to) + "&promotion=" + encoded(promotion)))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
     }

@@ -30,7 +30,7 @@ public class FakeGameClient implements GameClient {
     }
 
     @Override
-    public String move(String gameId, String from, String to) {
+    public String move(String gameId, String from, String to, String promotion) {
         return status;
     }
 
