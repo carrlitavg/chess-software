@@ -2,11 +2,13 @@ package software.ulpgc.chess.game;
 
 import software.ulpgc.chess.game.architecture.domain.*;
 import software.ulpgc.chess.game.architecture.ports.GameStore;
+import software.ulpgc.chess.game.architecture.usecases.ViewMatingMaterialUseCase;
 import software.ulpgc.chess.game.architecture.usecases.CreateGameUseCase;
 import software.ulpgc.chess.game.architecture.usecases.MovePieceUseCase;
 import software.ulpgc.chess.game.architecture.usecases.ViewGameUseCase;
 import software.ulpgc.chess.game.infrastructure.adapters.PostgresGameStore;
 import software.ulpgc.chess.game.infrastructure.adapters.Webservice;
+import software.ulpgc.chess.game.infrastructure.adapters.endpoints.ViewMatingMaterialEndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.CreateGameEndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.MovePieceEndPoint;
 import software.ulpgc.chess.game.infrastructure.adapters.endpoints.MovePieceV1EndPoint;
@@ -22,7 +24,8 @@ public class Main {
                 new ViewGameV1EndPoint(new ViewGameUseCase(store(), arbiter())),
                 new MovePieceV1EndPoint(new MovePieceUseCase(store(), arbiter())),
                 new ViewGameEndPoint(new ViewGameUseCase(store(), arbiter())),
-                new MovePieceEndPoint(new MovePieceUseCase(store(), arbiter()))
+                new MovePieceEndPoint(new MovePieceUseCase(store(), arbiter())),
+                new ViewMatingMaterialEndPoint(new ViewMatingMaterialUseCase(store()))
         ).start();
     }
 
