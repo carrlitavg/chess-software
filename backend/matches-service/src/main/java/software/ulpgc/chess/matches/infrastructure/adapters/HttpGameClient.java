@@ -25,6 +25,11 @@ public class HttpGameClient implements GameClient {
     }
 
     @Override
+    public String view(String gameId) {
+        return send(viewRequest(gameId)).body();
+    }
+
+    @Override
     public String move(String gameId, String from, String to) {
         HttpResponse<String> response = send(moveRequest(gameId, from, to));
         if (response.statusCode() == 400) {
@@ -55,6 +60,12 @@ public class HttpGameClient implements GameClient {
     private HttpRequest createRequest() {
         return HttpRequest.newBuilder(URI.create(address + "/v2/games"))
                 .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+    }
+
+    private HttpRequest viewRequest(String gameId) {
+        return HttpRequest.newBuilder(URI.create(address + "/v2/games/" + gameId))
+                .GET()
                 .build();
     }
 

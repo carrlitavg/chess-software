@@ -25,6 +25,11 @@ public class FakeGameClient implements GameClient {
     }
 
     @Override
+    public String view(String gameId) {
+        return "{\"moves\":[],\"status\":\"" + status + "\"}";
+    }
+
+    @Override
     public String move(String gameId, String from, String to) {
         return status;
     }
