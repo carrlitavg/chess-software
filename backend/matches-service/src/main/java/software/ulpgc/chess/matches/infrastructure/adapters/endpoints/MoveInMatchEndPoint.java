@@ -17,7 +17,7 @@ public class MoveInMatchEndPoint implements Handler {
     @Override
     public void handle(Context context) {
         try {
-            useCase.execute(idOf(context), sessionOf(context), fromOf(context), toOf(context));
+            useCase.execute(idOf(context), sessionOf(context), fromOf(context), toOf(context), promotionOf(context));
         } catch (InvalidSessionException e) {
             context.status(401);
             context.result(e.getMessage());
@@ -50,5 +50,13 @@ public class MoveInMatchEndPoint implements Handler {
 
     private String toOf(Context context) {
         return context.queryParamAsClass("to", String.class).get();
+    }
+
+    private String promotionOf(Context context) {
+        if (context.queryParam("promotion") == null) {
+            return "Queen";
+        } else {
+            return context.queryParam("promotion");
+        }
     }
 }
