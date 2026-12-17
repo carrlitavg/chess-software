@@ -1,7 +1,6 @@
 package software.ulpgc.chess.matches.architecture.usecases;
 
 import software.ulpgc.chess.clock.architecture.domain.ClockOperator;
-import software.ulpgc.chess.clock.architecture.domain.TimeOutException;
 import software.ulpgc.chess.clock.architecture.model.ClockState;
 import software.ulpgc.chess.clock.architecture.ports.TimeReader;
 import software.ulpgc.chess.matches.architecture.domain.MatchFinishedException;
@@ -58,12 +57,7 @@ public class MoveInMatchUseCase {
     }
 
     private ClockState press(Match match) {
-        try {
-            return clockOf(match).press(match.clock());
-        } catch (TimeOutException e) {
-            store.save(match.timeOut());
-            throw e;
-        }
+        return clockOf(match).press(match.clock());
     }
 
     private ClockOperator clockOf(Match match) {

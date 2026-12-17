@@ -59,11 +59,11 @@ public class MoveInMatchUseCaseTest {
     }
 
     @Test
-    void when_white_runs_out_of_time_black_wins() {
+    void when_white_runs_out_of_time_white_cannot_move() {
         FakeMatchStore store = storeWith(Match.open("match1", "white", ClockMode.Blitz, Instant.EPOCH).join("black", "game1", ClockState.start(ClockMode.Blitz, timeReader.now())));
         timeReader.advance(Duration.ofMinutes(4));
         assertThrows(TimeOutException.class, () -> useCase(store).execute("match1", "white", "e2", "e4"));
-        assertEquals("black", store.load("match1").winnerId());
+        assertNull(store.load("match1").winnerId());
     }
 
     @Test
