@@ -15,6 +15,7 @@
         <module>backend/matches-service</module>
         <module>backend/user-service</module>
         <module>backend/login-service</module>
+        <module>frontend/chess-app</module>
     </modules>
 
     <properties>
